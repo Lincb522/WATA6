@@ -1,0 +1,29 @@
+.custodyFilm{
+  position:absolute;inset:0;overflow:hidden;isolation:isolate;pointer-events:none;
+  color:#fff8e9;background:#111528;
+}
+.custodyFilm[hidden],.custodySubtitle[hidden]{display:none}
+.custodyFilm canvas,.custodyShade,.custodyFlash{
+  display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none
+}
+.custodyShade{
+  background:radial-gradient(ellipse at 50% 44%,transparent 40%,#04082066 97%),
+    linear-gradient(#080a17 0 5.1%,#080a1700 5.2% 94.8%,#080a17 94.9%);
+  transition:opacity .43s;
+}
+.custodyFlash{background:#fffbea;opacity:0}
+.custodySubtitle{
+  position:absolute;bottom:9.6%;left:5%;right:5%;text-align:center;
+  font:650 clamp(15px,2.48vh,29px)/1.51 "PingFang SC","Microsoft YaHei",sans-serif;
+  text-shadow:0 2px 3px #000,0 1px 7px #000,0 0 18px #030a1e;letter-spacing:.045em;
+}
+.custodySubtitle b{
+  display:block;font-size:.71em;letter-spacing:.19em;color:#91efff;margin:0 auto .15em
+}
+.custodyFilm.settled .custodyShade{
+  background:linear-gradient(90deg,transparent 36%,#0410231f 48%,#030718c4 91%),
+    radial-gradient(ellipse at 37% 45%,transparent 30%,#050c2499 99%);
+}
+@media(max-aspect-ratio: 87/100){
+  .custodyFilm.settled .custodyShade{background:linear-gradient(180deg,transparent 29%,#03122511 46%,#04081ae6 94%)}
+}

@@ -1,0 +1,15 @@
+<linearGradient id="ivoryInk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#fff9ee"/><stop offset="1" stop-color="#f5d2df"/></linearGradient>
+<linearGradient id="sunInk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe183"/><stop offset=".42" stop-color="#ff935f"/><stop offset=".72" stop-color="#ff4b8e"/><stop offset="1" stop-color="#da42ec"/></linearGradient>
+<path id="typeW" fill-rule="evenodd" d="M0 0H24L27 59L39 0H61L64 59L77 0H101L74 91H48L45 43L34 91H5Z M109 0H143L148 91H123L123 74H104L99 91H74ZM110 54H123L122 19Z M148 0H224L218 22H196L188 91H162L170 22H147Z M236 0H270L275 91H250L250 74H231L226 91H201ZM237 54H250L249 19Z"/>
+<path id="typeSix" fill-rule="evenodd" d="M311 -14H379L375 13H326L323 28H365L377 40L371 86L350 102H291L278 88L287 12ZM319 51L316 76H339L342 51Z"/>
+<symbol id="winglogo" viewBox="0 0 425 159">
+ <g transform="translate(35 33) skewX(-8)" stroke-linejoin="round" stroke-linecap="round">
+   <g stroke="#1a0d27" fill="#180e23" stroke-width="19" transform="translate(1 7)"><use href="#typeW"/><use href="#typeSix"/></g>
+   <g stroke="#160b22" stroke-width="15"><use href="#typeW"/><use href="#typeSix"/></g>
+   <use href="#typeW" fill="#da407b" transform="translate(0 4)"/>
+   <use href="#typeSix" fill="#942e70" transform="translate(0 5)"/>
+   <use href="#typeW" fill="url(#ivoryInk)" stroke="#190d23" stroke-width="2.5"/>
+   <use href="#typeSix" fill="url(#sunInk)" stroke="#1b0a23" stroke-width="4"/>
+   <path fill="#fff" d="M367-33Q366-13 347-11Q364-10 364 6Q367-9 383-12Q367-14 367-33"/>
+ </g>
+</symbol>

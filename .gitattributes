@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.bin binary
+*.mp4 binary
+*.m4a binary
+*.wav binary
+*.png binary
+*.jpg binary
+*.webp binary
+plateau-data/** linguist-vendored
+docs/media/** linguist-generated
+src/world/airlineData.js linguist-generated
+src/world/overviewData.js linguist-generated
+src/world/roadData.js linguist-generated
+*.stl binary
+src/frogSculptData.js linguist-generated

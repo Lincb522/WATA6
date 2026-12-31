@@ -1,0 +1,35 @@
+WATA6 · 大陆航路与青藏高原地形数据
+
+数据来自 Mapzen Terrain Tiles，按需读取 AWS 上的公开高程数据。
+Terrain Tiles was accessed on 2026-12-31 from https://registry.opendata.aws/terrain-tiles/.
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+https://github.com/tilezen/joerd/blob/master/docs/formats.md
+
+SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey.
+Global ETOPO1 terrain data courtesy of the U.S. National Oceanic and Atmospheric Administration.
+
+马纳斯鲁峰局部数据
+Copernicus Digital Elevation Model (DEM) was accessed on 2026-12-31 from https://registry.opendata.aws/copernicus-dem/.
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+https://doi.org/10.5270/ESA-c5d3d65
+
+八千米峰位置参考
+https://8000ers.com/cms/en/8000ers-mainmenu-205.html
+https://www.r-bloggers.com/2025/11/eight-thousanders/
+
+大陆底图 continent.png 使用等经纬度投影，尺寸为 2760 × 1440。左上角 67°E、54°N，右下角 136°E、18°N。矩形含海域和邻近地区，不表示行政区划或国界。山体阴影及水深分色来自 z8 高程，陆地、湖泊、河流来自 Natural Earth 1:10m v5.1.2。河宽为游戏地图示意。
+Made with Natural Earth. Public domain physical layers, version 5.1.2.
+https://www.naturalearthdata.com/about/terms-of-use/
+https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson
+
+本地瓦片 z6–8 连续覆盖大陆底图。z9–12 连续覆盖东经 86.7953° 至 87.0553°、北纬 24.84° 至 28.17° 的飞行走廊和清单中的高原兴趣区。另含 14 个城市周边 z9、z10 的 3×3 网格。其他位置以本地低级瓦片为底，详细级别视可用数据而定。
+沿途低地的 27 张瓦片有局部异常负值。仅在内陆河谷的异常点及其紧邻强振荡处，使用周边正高程中位数修复 608 个格点。填补值不是重新实测。地形图和海岸线来自不同尺度的资料，岸线及低洼区域可能有误差。
+
+原高原图 relief.png 的范围为东经 67° 至 105°、北纬 25° 至 41°的矩形，含高原邻近地区。
+范围参考《地理研究》2021 年第 6 期《再论青藏高原范围》。
+https://www.dlyj.ac.cn/article/2021/1000-0585/1000-0585-40-6-1543.shtml
+
+除上述河谷修补和马纳斯鲁峰局部缺测区域外，本地保留原始 Terrarium 高程瓦片。地形图以经纬度线性投影，剔除孤立缺测低值，按高程分色并计算多尺度山体阴影。游戏会按距离和可用数据重采样高程，未测量到的地物细节由游戏生成。真实比例不等于逐米测量精度。雷达测高、数据空洞与网格重采样会造成山脊和峰顶误差。仅供游戏使用，不可用于导航。
+
+Inside the flight corridor, selected inland pits and their extreme ringing are replaced using medians from nearby grid samples. At Manaslu, a localized patch of GLO-30 is resampled and blended with Terrain Tiles to repair a spurious deep depression near the summit. The in-game relief chart uses a linear longitude–latitude projection, isolated outlier removal, elevation tinting and shaded relief. Rendered geometry is resampled. No provider has reviewed or endorsed this adaptation. For entertainment only, not for navigation.

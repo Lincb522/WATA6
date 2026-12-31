@@ -1,0 +1,40 @@
+#driveModes #backward[hidden]{display:none}
+#driveModes #backward{display:inline-flex;align-items:center;gap:4px;touch-action:none;white-space:nowrap;user-select:none}
+#driveModes #backward svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#driveModes #backward.engaged,#driveModes #backward.down,.roaming .drive #slower.backing{background:#FFCE67;color:#230F1D}
+#kit #sheathe{color:inherit;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:2px;min-width:40px}
+#kit #sheathe svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;fill:none}
+#kit #sheathe[aria-pressed=true]{color:var(--ice)}
+#onFoot[data-water=true] :is(#kit,#attack,#leap,#duck,#aimDown,#pickup,#takeItem){display:none!important}
+
+/* Water controls replace the dry-land row without a second input layer. */
+#onFoot:not([data-water=true]) :is(#swimMeters,.swimAction),#landTender[hidden]{display:none!important}
+#landTender{height:35px;font-size:12px;padding:0 10px;white-space:nowrap}
+#swimMeters{position:absolute;display:grid;gap:5px;bottom:var(--pad);left:max(var(--edge),env(safe-area-inset-left));width:186px;background:var(--glass);border:1px solid var(--inkEdge);border-radius:5px;padding:9px 12px;color:#fff;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:none;backdrop-filter:blur(10px)}
+#swimMeters>div,#swimMeters label{display:flex;align-items:center;gap:7px}
+#swimMeters div{justify-content:space-between;font-size:13px}
+#swimMeters small{font:bold italic 15px Arial}
+#swimMeters label i{position:relative;flex:1;background:#fff3;height:5px}
+#swimMeters u{display:block;height:100%;background:linear-gradient(100deg,#29a6ec,#66f3eb)}
+#swimMeters label+label u{background:linear-gradient(100deg,#ff7b7c,#ffcd8a)}
+#swimMeters label b{min-width:31px;text-align:right;font:700 11px Arial}
+#swimMeters[data-low=true] div,#swimMeters[data-low=true] label:first-of-type{color:#ff9eb0}
+#swimMeters[data-low=true] label:first-of-type u{background:#ff567d}
+#onFoot #footActions .swimAction{touch-action:none;-webkit-touch-callout:none;user-select:none}
+#onFoot #footActions .swimAction[aria-pressed=true]{color:var(--ice);border-color:var(--ice);background:#172936ee}
+#onFoot[data-water=true] :is(#shoulderSwap,#mouseCapture){display:none}
+@media(max-width:1120px),(max-height:510px), (pointer:coarse){
+ #landTender{height:29px;font-size:11px;padding:0 6px}
+ #onFoot #footActions .swimAction kbd{display:none}
+ #onFoot[data-water=true] #swimMeters{gap:3px;width:148px;left:auto;right:max(var(--edge),env(safe-area-inset-right));padding:5px 8px}
+ #onFoot[data-water=true] #swimMeters div{font-size:11px}
+ #onFoot[data-water=true] #viewControls{bottom:calc(var(--pad) + 75px)}
+ #onFoot[data-water=true] #footActions{gap:5px}
+ #onFoot[data-water=true] #footActions button:not(#pose){width:52px;flex-direction:column;height:48px;gap:2px;padding:0}
+ #onFoot[data-water=true] #footActions button:not(#pose) span{display:block;font-size:10px;line-height:1.1}
+ #onFoot[data-water=true] #footActions svg{width:19px;height:19px}
+}
+@media(max-width:645px){
+ #onFoot[data-water=true] #footActions button:not(#pose){width:42px}
+ #onFoot[data-water=true] #swimMeters{width:128px;font-size:10px}
+}

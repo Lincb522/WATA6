@@ -1,0 +1,38 @@
+/* The action key stays above the joystick and out of the line of sight. */
+#takeItem{
+ position:absolute;left:50%;bottom:calc(var(--pad) + 74px);transform:translateX(-50%);gap:8px;
+ padding:0 15px;height:38px;font-size:13px;font-weight:700;white-space:nowrap;
+ color:#fff8e8;background:linear-gradient(108deg,#19142ef5,#0f172cec);
+ border:1px solid #ffffff40;border-left:3px solid var(--loot);border-radius:6px;
+ box-shadow:0 3px 14px #180a2229
+}
+body.walking:has(#takeItem:not([hidden])) #toast{
+ bottom:auto;top:calc(max(var(--row),env(safe-area-inset-top)) + 59px)
+}
+#takeItem:not([hidden]),#kit #dropItem{display:flex;align-items:center;justify-content:center}
+#takeItem[hidden]{display:none}
+#takeItem svg{width:19px;height:19px;fill:none;stroke:var(--loot);stroke-width:1.75;stroke-linejoin:round}
+#takeItem kbd,#dropItem kbd{font:700 11px Arial;border:1px solid #fffb;border-radius:3px;padding:2px 4px}
+#kit #dropItem{gap:5px;padding-right:3px}
+#kit #dropItem svg{width:17px;color:#e5dcec}
+#kit #dropItem kbd{font-size:10px;color:#fff9;border-color:#fff5}
+#onFoot[data-portrait=yes] #pose{background:#f6c168;color:#26152c}
+#onFoot[data-portrait=yes] #reticle{display:none}
+@media(max-width:1360px){
+ #kit #dropItem small{display:none}
+ #kit #dropItem{padding:0 3px;gap:3px}
+ #kit button{padding-inline:6px}
+}
+@media(max-width:1250px){
+ #kit #dropItem kbd{display:none}
+}
+html[data-touch] :is(#takeItem,#dropItem) kbd{display:none}
+html[data-touch] #takeItem{bottom:calc(var(--pad) + 56px);height:34px;font-size:12px;padding:0 11px}
+html[data-touch] #kit #dropItem{min-width:27px}
+html[data-touch] #kit #dropItem small{display:none}
+@media(max-width:700px){
+ html[data-touch] #kit #carry svg{width:16px}
+ html[data-touch] #kit #dropItem{min-width:21px}
+ html[data-touch] #kit button{padding-inline:3px}
+ html[data-touch] #kit{gap:1px}
+}

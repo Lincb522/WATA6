@@ -1,0 +1,58 @@
+/* Keep the movement, view, attack and personal armoury controls in the same
+   positions as the street. The rest of the world is suspended in a trial. */
+body.practicing :is(.hud>.top,#explorer,#phoneKey,#heat,#takeItem,#dropItem,#warningLine,#blood,#roomAction,#roomNav,#flightHud,#walkHint,#seizeVehicle,#rangeHud,#flightRoute,#raceHud,#entryPrompt,#who,#roadNav){display:none!important}
+#practiceHud[hidden],#practiceHud [hidden],body:not(.walking.roaming) #practiceHud,body:is(.movie,.clean,.quiet,.working,.studio,.inSettings,.warming) #practiceHud{display:none!important}
+#practiceHud{position:fixed;inset:0;pointer-events:none;z-index:22;color:#f8f4fc;--g:max(15px,env(safe-area-inset-left),env(safe-area-inset-right));font:700 13px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;user-select:none}
+#practiceHud *{box-sizing:border-box}
+#practiceHud button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;pointer-events:auto;background:#131524e8;border:1px solid #d6e4ff30;border-radius:5px;color:#f9f6fc;font:inherit;height:39px;padding:0 15px;white-space:nowrap;touch-action:manipulation}
+#practiceHud button:hover,#practiceHud button:focus-visible{border-color:#ffb0be}
+#practiceHud #trialLeave{color:#ffa2b0}
+#practiceHud .trialTop{display:flex;align-items:center;gap:8px;position:absolute;left:var(--g);right:var(--g);top:max(17px,env(safe-area-inset-top))}
+#practiceHud .trialInfo{margin-right:auto;display:flex;flex-direction:column;padding:10px 18px;border-left:4px solid #ff859d;background:linear-gradient(90deg,#161825f8,#16182594);text-shadow:0 1px 3px #0006}
+#practiceHud .trialInfo b{font-size:18px;font-weight:950;font-style:italic}
+#practiceHud .trialInfo span{color:#b7cddd;font-size:12px}
+#practiceHud .trialModes{display:flex;align-items:center;gap:1px}
+#practiceHud .trialModes button{border-radius:0;background:#101427eb}
+#practiceHud .trialModes button:first-child{border-radius:5px 0 0 5px}
+#practiceHud .trialModes button:last-child{border-radius:0 5px 5px 0}
+#practiceHud button[aria-pressed=true],#practiceHud #trialReplay{color:#251627;background:linear-gradient(132deg,#ffbc9b,#ff76a0);border-color:#ffaeac;font-weight:900}
+#trialMetrics{position:absolute;left:var(--g);top:max(86px,calc(env(safe-area-inset-top) + 69px));display:flex;align-items:center;gap:13px;border-radius:0 6px 6px 0;padding:8px 15px;background:#101427d9;border-left:4px solid #79ebec;box-shadow:0 3px 15px #08061733}
+#trialMetrics strong{font:900 italic 36px/1 Arial;color:#ffe49d}
+#trialMetrics div{display:grid;gap:3px}
+#trialMetrics span{font-size:11px;color:#b2c9d7}
+#trialMetrics #trialTimer{padding:4px 10px;background:#ff925c21;color:#ffb37e;font-size:18px}
+#trialResults{pointer-events:auto;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(134deg,#151929f7,#231b30f7);border:1px solid #fff3;border-top:3px solid #ff7f9f;box-shadow:0 18px 50px #08051689;border-radius:6px;text-align:center;width:min(480px,90%);padding:25px 20px}
+#trialResults small{font-size:12px;letter-spacing:.15em;color:#ffa5ba}
+#trialResults h2{font-size:25px;margin:7px 0}
+#trialResults strong{font:900 italic 46px/1.3 system-ui;color:#ffe4a5}
+#trialResults p{margin:10px 0 19px}
+#trialResults div{display:flex;gap:8px}
+#trialResults button{flex:1}
+@media(max-height:550px),(max-width:760px){
+ #practiceHud{--g:max(8px,env(safe-area-inset-left),env(safe-area-inset-right));font-size:11px}
+ #practiceHud .trialTop{gap:4px;top:max(6px,env(safe-area-inset-top))}
+ #practiceHud button{height:33px;padding:0 9px}
+ #practiceHud .trialInfo{padding:5px 8px}
+ #practiceHud .trialInfo b{font-size:14px}
+ #practiceHud .trialInfo span,#trialMetrics span{font-size:10px}
+ #trialMetrics{top:max(52px,calc(env(safe-area-inset-top) + 45px));gap:8px;padding:5px 9px}
+ #trialMetrics strong{font-size:24px}
+ #trialMetrics #trialTimer{font-size:12px}
+ #trialResults{padding:14px 17px;max-width:410px}
+ #trialResults h2{font-size:17px}
+ #trialResults strong{font-size:30px}
+ #trialResults p{margin:8px 0 12px}
+ #practiceHud kbd{display:none}
+}
+@media(max-width:590px){
+ #practiceHud .trialInfo span{display:none}
+ #practiceHud button{padding:0 6px}
+}
+@media(max-width:390px){
+ #practiceHud .trialInfo{display:none}
+ #practiceHud .trialTop{justify-content:space-between}
+}
+#trialGuide{position:absolute;left:50%;top:24%;transform:translateX(-50%);padding:5px 13px;background:#111522cd;border-radius:5px;color:#ffdf84;white-space:nowrap;font-size:12px;box-shadow:0 2px 5px #0002}
+html[data-touch] body.practicing .hud #kit #footArmoryOpen{position:absolute;left:auto;right:0;bottom:calc(100% + 49px);height:32px;padding:0 10px}
+body.practicing #trialResults:not([hidden]){z-index:4}
+@media(max-height:455px){#trialGuide{font-size:10px;top:22%}}

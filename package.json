@@ -1,0 +1,45 @@
+{
+  "name": "wata6",
+  "version": "1.0.0",
+  "description": "WATA6 · A browser-based 3D open world, from the coast to orbit",
+  "scripts": {
+    "build": "node build.mjs --web",
+    "build:web": "node build.mjs --web",
+    "build:offline": "node build.mjs --offline",
+    "mix": "node mix.mjs",
+    "render": "node texturepack.mjs && node render.mjs",
+    "start": "node scripts/serve.mjs",
+    "dev": "npm run build && npm start",
+    "test": "node scripts/test.mjs",
+    "test:build": "node test/buildModules.mjs web",
+    "test:mobile": "node test/landscapeScale.mjs",
+    "check": "node extractSculpt.mjs --check && npm run build && npm run test:build && npm test",
+    "bake": "node texturepack.mjs && node bake.mjs",
+    "model": "node extractSculpt.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "cannon-es": "0.20.0",
+    "geographiclib-geodesic": "2.3.0",
+    "postprocessing": "6.39.6",
+    "three": "^0.180.0",
+    "three.quarks": "0.16.0",
+    "tone": "15.1.22"
+  },
+  "private": true,
+  "author": "ZIJIU522",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lincb522/WATA6.git"
+  },
+  "homepage": "https://wata6.zijiu522.cn/",
+  "engines": {
+    "node": ">=22.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

@@ -1,0 +1,131 @@
+<button id="seatCam" class="glass" aria-pressed="false" title="第一人称驾驶舱 (1)"><svg viewBox="0 0 24 24"><path d="M3 13a9 9 0 1 1 18 0v4H3zM9 17v-2a3 3 0 0 1 6 0v2m-3-5 4-5M5 10l2 1m10 0 2-1"/></svg><span>座舱</span><kbd>1</kbd></button>
+<section id="guide"  aria-label="导航">
+ <button id="openRoute"><span id="routeMark">01</span><span><strong id="siteName"></strong><small id="who"></small></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+ <svg id="trail" viewBox="0 0 188 27"><path id="trackLine"/><g id="marks"></g><circle id="here" r="5"/></svg>
+ <button id="raceButton"><svg viewBox="0 0 24 24"><path d="M5 21V4c5-5 9 4 15 0v10c-6 4-10-5-15 0"/><path d="M10 3v10m5-8v10M5 9c6-4 9 4 15 0"/></svg><span>航标挑战</span><kbd>R</kbd></button>
+ <button id="transfer" hidden></button>
+ <div id="airLevels" hidden><button data-alt="170">低空</button><button data-alt="780">云海</button><button data-alt="1700">高空</button></div>
+ <div id="atSea" hidden><button id="cat">歼-35 弹射</button><button id="fan">F-35B 垂直</button></div>
+ <button id="bridge" hidden title="返回航空母舰驾驶 (U)">回舰桥  U</button>
+ <button id="hook" hidden></button><button id="vertical" hidden>垂直降落  O</button>
+</section>
+<section id="depthGauge" hidden aria-label="潜艇压载控制">
+ <div class="aquatop"><b id="depthName">海面</b><span><strong id="diveDepth">0</strong> M</span></div>
+ <div class="depthTrack"><i id="depthFill"></i><input aria-label="设定深度（米）" id="ballast" type="range" min="0" max="260" value="0"></div>
+ <div class="readDive"><span id="diveGoal">定深 0 m</span><span id="diveV"></span></div>
+ <div class="subLevels"><button data-dive="0">上浮</button><button data-dive="32">珊瑚</button><button data-dive="121">峡谷</button><button data-dive="253">深海</button></div>
+ <div class="subTools"><button id="stopDive">定深</button><button id="diveLamp">探照灯</button><button id="ping">声呐</button></div>
+ <div id="diveSites"><span>观景</span><button data-site="arch">石拱</button><button data-site="wreck">沉船</button><button data-site="temple">遗迹</button></div>
+ <button id="echo" title="切换声呐观测目标"><i></i><span id="aquatic">O 下潜　I 上浮</span></button>
+</section>
+<button id="homeFlight" hidden>返航降落  O</button>
+<section id="telemetry" aria-label="飞行遥测" hidden>
+ <div><b id="layerLabel"></b><button id="taskRate" title="切换任务时间倍率 (])"></button></div>
+ <div><strong id="altLabel"></strong><b id="speedLabel"></b></div>
+ <div class="levelTrack"><i id="flightRange"></i></div>
+ <div><small id="pressureLabel"></small><small id="loadLabel"></small></div>
+</section>
+<button id="flightRoute" hidden type="button" aria-label="飞行进度，打开世界地图">
+ <span class="legTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13 10 9V4a2 2 0 1 1 4 0v5l8 4v3l-8-2v5l3 2v1l-5-1-5 1v-1l3-2v-5l-8 2z"/></svg>
+ <span id="legMode"></span><b id="legName"></b><strong id="legPct"></strong></span>
+ <span id="legTrack" role="progressbar" aria-label="航段进度" aria-valuemin="0" aria-valuemax="100"><i></i></span>
+ <span class="legStats"><span id="legOdo"></span><span id="legLeft"></span><span id="legETA"></span></span>
+</button>
+<section id="flightHud" hidden><b id="flightEvent"></b><small id="flightHint"></small></section>
+<aside id="driveModes">
+ <span id="motorGauge"><b id="rpmValue"></b><i><u id="rpmFill"></u></i></span>
+ <button class="glass" id="backward" aria-label="按住倒车，松开制动" title="按住倒车，松开制动 (长按 S 或 ↓)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 3 11l5 5M4 11h11a5 5 0 0 1 5 5v3"/></svg>倒车</button>
+ <button class="glass" id="holdSpeed" title="定速巡航 (E)">巡航</button>
+ <button class="glass" id="selectGear" title="前进与倒车 (X)">D1</button>
+</aside>
+<section id="raceHud"  hidden>
+ <div id="scoreLine"><b id="gateCount"></b><span id="gateDots"></span><span id="clockFace"></span></div><div id="routeHint"></div>
+</section>
+<div id="result" class="glass" hidden>
+ <small id="eventName">CHECKPOINT RUN</small><strong id="resultName"></strong>
+ <div id="recordLine"></div><div id="nextStage" hidden></div><div class="exitRow"><button id="keepGoing">自由探索</button><button class="go" id="retry">再跑一次</button></div>
+</div>
+
+<button id="jobOpen" class="glass" title="专属任务 (2)"><svg viewBox="0 0 24 24"><path d="m12 2 8 4v7l-8 9-8-9V6zM8 10l3 3 5-5"/></svg>专属任务<kbd>2</kbd></button>
+<section id="jobCard" aria-label="专属任务" hidden>
+ <header><b id="jobSeries"></b><strong id="jobClock"></strong><button aria-label="结束本次任务" id="jobQuit">×</button></header>
+ <div class="jobTrack"><i id="jobProgress"></i></div>
+ <div class="jobStage"><strong id="jobName"></strong><small id="jobSum"></small></div>
+ <p id="jobHint"></p>
+ <div id="jobTelemetry"><div id="jobMeter"><i></i><b></b></div><span id="jobRead"></span></div>
+ <div id="jobInputs"><button id="opA"><kbd>F</kbd><span></span></button><button id="opB"><kbd>Y</kbd><span></span></button><button id="jobPower" title="按住增推"><kbd>⇧</kbd>增推</button></div>
+ <button id="jobNext"></button>
+</section>
+<section id="impact" hidden><span></span><button id="repair">救援</button></section>
+<output id="perf" hidden></output>
+<section id="heat" hidden aria-live="polite">
+  <div id="stars" aria-label="通缉等级"></div>
+  <div id="pursuit"></div>
+  <div class="search"><i></i></div>
+  <div id="patrolHealth" hidden></div>
+</section>
+<div id="explorer">
+ <button id="minichart" title="展开世界地图 (4)" aria-label="展开世界地图"><div id="radarFrame"><canvas id="radar"></canvas><div class="bars" aria-hidden="true"><i></i><i></i></div></div><span><i id="navArrow">↑</i><span><b id="dest"></b><small id="navRange"></small></span></span></button>
+ <button id="atlasQuick" title="查看世界全图" aria-label="打开世界全图">全图<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+ <div class="pierRow"><button id="dockAction"><span id="interaction"></span><kbd>↵</kbd></button>
+ <button id="dismount" title="离开或返回载具 (Q)"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.8"/><path d="m6 13 2-4 5-1 3 4 4 1M12 9l-2 5 4 3 1 5M10 14l-2 4-4 2"/></svg><span>下车</span><kbd>Q</kbd></button>
+ <button id="seizeVehicle" hidden title="抢车 (H)"><span>抢车</span><kbd>H</kbd></button>
+ <button id="swapStar" title="切换主角 (Y)" aria-label="切换主角"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="3.6"/><path d="M2.8 20v-2a7.2 5 0 0 1 14.4 0v2M17 4q5 3 0 6m2 4q3 1 3 5"/></svg><span>换人</span><kbd>Y</kbd></button>
+ <button id="wardrobe" title="衣柜 (8)" aria-label="衣柜"><svg viewBox="0 0 24 24"><path d="M8 3Q12 9 16 3L22 6L20 12L17 11V21H7V11L4 12L2 6Z"/></svg><span>衣柜</span><kbd>8</kbd></button></div>
+</div>
+<div id="onFoot">
+  <div id="reticle"><i></i><b></b><b></b><b></b><b></b></div>
+  <div id="viewControls">
+   <button class="glass" id="mouseCapture" aria-pressed="false" title="鼠标控制视角，Esc 释放 (G)"><svg viewBox="0 0 24 24"><rect x="6" y="2" rx="6" width="12" height="20"/><path d="M12 6v3"/></svg><span>锁定</span><kbd>G</kbd></button>
+   <button class="glass" id="shoulderSwap" aria-pressed="false" title="左右换肩 (X)" aria-label="左右换肩"><svg viewBox="0 0 24 24"><path d="M3 8h17m-4-4 4 4-4 4m5 4H4m4-4-4 4 4 4"/></svg><kbd>X</kbd></button>
+   <button class="glass" id="footView" title="切换视角 (C) · 第一人称 (1)" aria-label="切换步行视角"><svg><use href="#orbit"/></svg><span>过肩</span><kbd>C</kbd></button>
+  </div>
+  <div id="walkPad" aria-label="移动摇杆"><i></i></div>
+  <div id="strike"></div>
+  <div id="kit">
+   <button id="carry" title="切换武器 (5 / 6 / 7)"><svg viewBox="0 0 32 24">
+    <path d="M5 21 13 13 23 2Q27 0 29 5L16 16 8 23ZM3 19l6 5"/>
+    <path d="M2 5h28v6H15l-3 10H5l3-11H2zm12 6 1 4h5l2-4M7 6V9M10 6v3"/>
+    <path d="M1 16 10 8h21v3H13l-9 9zm16-4v3h10v-3M10 11l3 7"/>
+   </svg><span></span><small>切换</small></button>
+   <button id="refill" title="装弹 (R)"><b></b><small></small></button>
+   <button id="sheathe" title="收起或拔出武器 (2)" aria-label="收起或拔出武器" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 12V7a1.5 1.5 0 0 1 3 0v4-7a1.5 1.5 0 1 1 3 0v7-8a1.5 1.5 0 1 1 3 0v8-6a1.5 1.5 0 0 1 3 0v9l2.8-2.8c1.8-1.8 3.6.1 2.4 2L17 20c-1 1-3 2-6 2q-7 0-7-10Z"/></svg><small>收起</small></button>
+   <button id="blood" title="切换血迹和肢体分离" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2C10 6 5 10 5 15a7 7 0 1 0 14 0C19 10 14 6 12 2ZM8 15q0 3 3 3"/></svg><small>血迹</small></button>
+  </div>
+  <div id="footActions">
+   <button id="pose" class="glass" title="比耶 (L)" aria-label="比耶"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 6 8 0M9 9v1m6-1v1"/></svg><span>比耶</span></button>
+   <button id="sprint" class="glass" title="疾跑 (按住 Shift)"><svg viewBox="0 0 24 24"><circle cx="17" cy="4" r="2"/><path d="M3 18h5l4-6 3-4 2 5h4M5 11l4-4 6 1m-3 5 5 4-3 5"/></svg><span>疾跑</span></button>
+   <button id="duck" class="glass" title="蹲下或起身 (B)" aria-label="蹲下或起身" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="16" cy="4.5" r="2"/><path d="m18 12-5-4-6 5 7 1 2 6m-8-7-1 6H3m0 2h18"/></svg><span>蹲下</span></button>
+   <button id="leap" class="glass" title="跳跃 (空格)"><svg viewBox="0 0 24 24"><path d="m5 10 7-7 7 7M12 3v14M5 21h14"/></svg><span>跳跃</span></button>
+   <button id="aimDown" class="glass" title="瞄准 (E 或按住右键)" aria-label="瞄准" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="4.5"/><path d="M12 10v4m-2-2h4"/></svg><span>瞄准</span></button>
+   <button id="attack" title="点击目标或按 J 攻击"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span>攻击</span></button>
+  </div>
+</div>
+<dialog id="islandMap" aria-label="大世界地图">
+ <header><div><small>WATA6　 /　 ISLAND ATLAS</small><h2>蔚蓝群岛</h2></div><button id="plateauSwitch" type="button" aria-pressed="false">世界地图</button><button id="metroSwitch">城市直达</button><button id="returnIsland" hidden>返回群岛</button><span id="visits"></span><button id="closeChart" aria-label="关闭世界地图">×</button></header>
+ <div id="plateauPanel" hidden>
+  <div id="plateauView"><canvas id="reliefMap" aria-label="世界浮雕地图，拖动平移，滚轮或双指缩放，点按选址"></canvas>
+    <div id="worldZoom"><button id="streetView" hidden title="切换街区与世界地图">街区</button><button aria-label="放大" data-z="2">+</button><button aria-label="缩小" data-z="0.5">−</button><button aria-label="定位" data-z="0">◎</button></div><a href="./plateau-data/credits.txt" target="_blank" rel="noopener">Mapzen · USGS · Copernicus　↗</a></div>
+  <div id="plateauOptions">
+    <div id="continents"><button data-mode="cities">城市</button><button data-mode="roads">公路</button><button data-mode="peaks">高原</button><button data-mode="nature">自然</button><button data-mode="links">载具库</button></div>
+    <div id="roadOptions" hidden><select id="roadFrom" aria-label="起点"></select><span>→</span><select id="roadTo" aria-label="终点"></select><select id="roadType" aria-label="偏好"><option value="fast">高速优先</option><option value="national">国道优先</option></select></div>
+    <div id="plateauSites"></div>
+    <div id="sightGo" hidden><select id="sightList" aria-label="城市地标"></select><button id="sightStreet">街景</button><button id="sightFly">俯瞰</button></div>
+    <div id="plateauInfo"></div>
+    <div id="roadActions" hidden><button id="roadNavigate">仅导航</button><button id="endTrip" hidden>结束导航</button><button id="roadBegin">出发</button></div>
+    <div id="launchCity"><button id="goRunway">跑道起飞</button><button id="cityCar">换乘</button></div>
+    <div id="highOptions"><button id="guideHigh">连续飞行</button><button id="trekHigh">越野探索</button></div>
+    <div id="plateauGo"><button id="goCoast">群岛机场</button><button id="goHigh">快速前往</button></div>
+  </div>
+ </div>
+ <div id="mapColumns"><div id="surveyView"><canvas id="islandSurvey" aria-label="拖动平移，双指或滚轮缩放，点按标记位置"></canvas><small>↑　N</small>
+ <div id="mapTools"><button id="mapZoomIn" aria-label="放大地图">+</button><button id="mapZoomOut" aria-label="缩小地图">−</button><button id="mapLocate" aria-label="定位自己">◎</button><button id="mapReset" aria-label="全图">◩</button></div><span id="positionLabel"></span></div>
+ <div id="mapSide">
+  <div id="mapTabs"><button data-pane="locations">地点</button><button data-pane="garage">换乘</button><button data-pane="stories">委托</button></div>
+  <div id="waypoints"></div>
+  <div id="garage" hidden><div id="surfaceTabs"><button data-env="mesa">公路</button><button data-env="reef">海洋</button><button data-env="alps">飞行</button><button data-env="orbit">航天</button><button data-env="moon">月面</button></div><div id="rideOrigins"><select id="ridePort" aria-label="选择大世界出发地点"></select><button id="drivePort">前往分区</button></div><div id="rides"></div></div>
+  <div id="stories" hidden></div>
+  <div id="selection"></div>
+  <footer><button id="mapAux"></button><button id="mapGo"></button></footer>
+ </div></div>
+</dialog>

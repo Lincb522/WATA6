@@ -1,0 +1,98 @@
+/* A single row of contextual shortcuts; solo modes remain in the hub. */
+.hud nav.glass button[hidden],body.hasCenter.roaming .hud nav.glass :is(#ride,#glide,#movie),body:not(.roaming) .hud nav.glass :is(#fastDisaster,#fastFlight){display:none}
+.hud nav.glass #playCenter:not([hidden]){color:#261328;background:linear-gradient(117deg,#ffbf82,#ff799a);font-weight:900}
+.hud nav.glass #playCenter:not([hidden]):hover{background:#ffe2ab}
+.hud nav.glass #fastDisaster svg{color:#ff8ca8}
+.hud nav.glass #fastFlight svg{color:#9ddfff}
+body.hasCenter.roaming .hud nav.glass #archipelago{background:transparent;color:#fff;box-shadow:none}
+body.hasCenter.roaming .hud nav.glass #archipelago:hover{background:#f8548d36}
+@media(min-width:1150px){body.hasCenter .hud nav.glass{left:47%}}
+@media(max-width:1149px){body.hasCenter .hud nav.glass{left:46%}body.hasCenter .hud nav.glass button{padding-inline:10px!important;gap:6px}}
+@media(max-width:860px){body.hasCenter .hud nav.glass button{padding-inline:7px!important}}
+@media(max-width:679px){body.hasCenter .hud nav.glass button{padding-inline:5px!important;font-size:11px!important}}
+@media(max-width:595px){body.hasCenter .hud nav.glass #archipelago[aria-pressed=true]{display:none}}
+#experienceHub{--edgePlay:clamp(18px,2vw,36px);--muted:#c9c2d1;--hot:#ff84a8;width:min(95vw,1120px);height:min(89dvh,720px);max-width:96vw;max-height:95dvh;padding:0;color:#fff;border:1px solid #ffedf82e;border-radius:15px;background:radial-gradient(85% 95% at 100% 0%,#412241 0%,transparent 72%),linear-gradient(148deg,#21172d,#151321 70%);box-shadow:0 32px 92px #0704139c;overflow:hidden;margin:auto;font-family:inherit;text-shadow:none;letter-spacing:normal}
+#experienceHub::backdrop{background:#0c061bb0;backdrop-filter:blur(6px)}
+#experienceHub[open]{display:flex;flex-direction:column}
+#experienceHub [hidden]{display:none}
+#experienceHub button{border-radius:6px;white-space:normal;line-height:1.2;flex-shrink:0;font-weight:700;text-align:left;box-shadow:none}
+#experienceHub :is(input,button):focus-visible{outline:2px solid #ffc38e;outline-offset:-2px}
+#experienceHub :is(.playHeadline,#playTabs,#playFoot,#playStatus:not([hidden])){display:flex;align-items:center;padding-inline:var(--edgePlay);flex:none;gap:12px}
+#experienceHub .playHeadline{padding-block:20px 14px}
+#experienceHub .playHeadline small{display:block;color:#ffb699;font:bold 10px/1.3 Arial;letter-spacing:.21em}
+#experienceHub h2{font-weight:950;font-size:30px;line-height:1.25;letter-spacing:.015em;margin:3px 0 0}
+#experienceHub .playHeadline label{display:flex;margin-left:auto;align-items:center;width:36%;background:#0d0a1966;border-radius:7px;border:1px solid #ffffff26}
+#experienceHub .playHeadline svg{width:18px;height:18px;margin-inline:14px 4px;color:#e2bacf;flex-shrink:0}
+#playSearch{cursor:text;user-select:text;-webkit-user-select:text;min-width:0;width:100%;height:42px;padding:0 10px;font-size:15px;outline:none}
+#playSearch::placeholder{color:#c9bbcb}
+#experienceHub #playClose{width:42px;height:42px;font-size:25px;font-weight:400;background:#ffffff14}
+#experienceHub #playTabs{gap:6px;overflow:auto;border-bottom:1px solid #fff2;scrollbar-width:none;touch-action:pan-x}
+#playTabs::-webkit-scrollbar{display:none}
+#experienceHub #playTabs button{padding:12px 15px 15px;border-radius:0;color:var(--muted);font-size:15px}
+#experienceHub #playTabs button[aria-pressed=true]{color:white;background:linear-gradient(0deg,#fe7da533,transparent);box-shadow:inset 0 -3px var(--hot)}
+#experienceHub #playContent{padding:19px var(--edgePlay);flex:1;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-color:#936589 transparent;scrollbar-width:thin}
+#playCards,#playList{display:grid;gap:12px}
+#playCards{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+#playList{grid-template-columns:repeat(3,1fr)}
+#experienceHub [data-play]{display:flex;position:relative;justify-content:flex-start;gap:10px;overflow:hidden;padding:16px;min-height:85px;background:#ffffff09;border:1px solid #ffffff12;transition:background .16s,border-color .16s}
+#experienceHub [data-play] span{display:block;min-width:0;flex:1}
+#experienceHub [data-play] b{font-size:17px;font-weight:850;display:block}
+#experienceHub [data-play] em{color:var(--muted);font-style:normal;font-weight:520;font-size:13px;display:block;margin-top:6px;line-height:1.45}
+#experienceHub kbd{padding:3px 5px;border:1px solid #fff2;border-radius:4px;color:#ccc5db;font:600 11px/1 system-ui}
+#experienceHub .playArrow{width:18px;height:18px;color:#ffb692;flex-shrink:0}
+#experienceHub #playCards button{align-items:flex-end;isolation:isolate;height:clamp(134px,26dvh,230px);padding:18px 14px;border-radius:9px}
+#playCards button::before,#playCards img{content:'';position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;z-index:-2}
+#playCards button::before{z-index:-1;background:linear-gradient(0deg,#110b1df7 1%,#150d23a8 30%,#210e2700 68%)}
+#playCards [data-play=tornado] img,#playCards [data-play=practice] img{transform:scale(1.43);object-position:center}
+#experienceHub #playCards small{position:absolute;left:12px;top:12px;background:#180e24cb;padding:5px 9px;border-radius:4px;color:#fff3e9;font-size:12px}
+#experienceHub #playCards [data-play=tornado] small{background:#ff8aab;color:#291127}
+#experienceHub #playCards b{font-size:21px;text-shadow:0 1px 5px #050413}
+#experienceHub #playCards em{font-size:13px;color:#f2eaf5}
+#experienceHub #playCards .playArrow{position:absolute;top:15px;right:12px;filter:drop-shadow(0 1px 1px #170a1d);color:white}
+#experienceHub #playFoot{justify-content:space-between;padding-block:12px;border-top:1px solid #ffffff18;background:#110e1d9c;color:#ddcedd;font-size:14px}
+#experienceHub #playResume{padding:11px 24px;background:var(--hot);color:#210f24}
+#experienceHub #playStatus:not([hidden]){gap:8px;padding-top:16px;font-size:14px;overflow:auto}
+#experienceHub #playStatus button{min-height:34px;min-width:34px;justify-content:center;background:#ffffff14;padding:7px 10px}
+#experienceHub #playStatus button:is([aria-pressed=true],[data-play]){background:#ffce92;color:#291524}
+#experienceHub #playStatus button[data-play=stop]{background:#f9799c}
+@media(hover:hover){
+ #experienceHub #playTabs button:hover,#experienceHub #playClose:hover{background:#ffffff10;color:#fff}
+ #experienceHub [data-play]:hover{background:#ffffff14;border-color:#ff91b5}
+ #experienceHub #playResume:hover{background:#ffafbf}
+}
+@media(max-width:920px),(max-height:635px){
+ #experienceHub{--edgePlay:14px;width:96vw;height:94dvh;border-radius:9px}
+ #experienceHub .playHeadline{padding-block:7px;gap:8px}
+ #experienceHub .playHeadline small,#experienceHub kbd{display:none}
+ #experienceHub h2{font-size:20px;margin:0}
+ #experienceHub .playHeadline label{width:44%}
+ #experienceHub #playClose,#playSearch{height:32px;font-size:13px}
+ #experienceHub #playClose{width:34px;font-size:22px}
+ #experienceHub #playTabs{gap:2px}
+ #experienceHub #playTabs button{font-size:12px;padding:8px 11px 10px}
+ #experienceHub #playContent{padding-block:10px}
+ #playCards,#playList{gap:7px}
+ #playCards{margin-bottom:9px}
+ #experienceHub [data-play]{padding:10px;gap:5px;min-height:57px}
+ #experienceHub #playCards button{padding:9px;height:clamp(94px,30dvh,156px)}
+ #experienceHub [data-play] b{font-size:14px}
+ #experienceHub #playCards b{font-size:16px}
+ #experienceHub [data-play] em,#experienceHub #playCards em{font-size:11px;line-height:1.3;margin-top:4px}
+ #experienceHub #playCards .playArrow{top:7px;right:7px}
+ #experienceHub #playCards small{top:7px;left:7px;padding:3px 6px;font-size:10px}
+ #experienceHub #playFoot{padding-block:5px;font-size:12px}
+ #experienceHub #playResume{font-size:12px;padding:8px 14px}
+ #experienceHub #playStatus:not([hidden]){padding-top:6px;font-size:12px}
+ #experienceHub #playStatus button{min-height:30px}
+}
+@media(max-width:675px){
+ #playList,#playCards{grid-template-columns:repeat(2,1fr)}
+ #experienceHub #playTabs button{padding-inline:7px}
+ #experienceHub .playHeadline label{width:55%}
+}
+@media(max-width:480px){
+ #playList{grid-template-columns:1fr}
+ #experienceHub .playHeadline label{width:50%}
+ #experienceHub #playCards button{height:130px}
+ #experienceHub #playFoot{font-size:11px}
+}

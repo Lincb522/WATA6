@@ -1,0 +1,136 @@
+<section id="atlas" role="dialog" aria-label="世界地图与载具" hidden>
+ <section id="civilFleet" hidden aria-label="民航客机">
+  <aside class="airframes">
+   <div id="civilLabel"><button id="civilBack" aria-label="返回载具库">‹</button><strong>民航客机</strong><small id="civilCount"></small><button id="civilClose" aria-label="关闭载具库">×</button></div>
+   <div><input id="civilSearch" placeholder="搜索机型 / 代码" aria-label="搜索机型或代码" autocomplete="off" type="search"><select id="civilMake" aria-label="筛选机型系列"></select></div>
+   <div class="airClasses"><button data-kind="all">全部</button><button data-kind="jet">单通道</button><button data-kind="wide">宽体</button><button data-kind="prop">涡桨</button></div>
+   <div id="civilList"></div>
+   <div class="airStart"><button id="civilService" hidden>执飞航班</button><button id="civilLaunch">跑道驾驶</button></div>
+  </aside>
+  <div id="civilInfo" aria-live="polite"><small></small><h2></h2><span></span></div>
+  <div id="civilViews"><span>拖动旋转 · 滚轮缩放</span><button data-angle="orbit">环绕</button><button data-angle="nose">机头</button><button data-angle="side">侧面</button><button data-angle="top">俯视</button><button id="civilGear">起落架</button></div>
+ </section>
+ <button id="closeMapMobile" aria-label="关闭地图"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+ <aside id="panel">
+  <div class="atlasTitle"><div><small>WATA6 &nbsp; / &nbsp; ATLAS</small><h2>世界地图</h2></div><button id="civilAtlas" title="查看全部民航机型">民航客机</button><button id="closeAtlas" aria-label="关闭地图"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="chart">
+  <svg viewBox="0 0 400 206" preserveAspectRatio="none">
+   <defs>
+   <pattern id="grain" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 .2H0V23" stroke="#c8efff" stroke-opacity=".115" stroke-width="1" fill="none"/></pattern>
+   <linearGradient id="ocean" x1=".8" y1=".18" x2=".6" y2="1"><stop stop-color="#0d1631"/><stop offset=".49" stop-color="#1b425c"/><stop offset="1" stop-color="#097c83"/></linearGradient>
+   <linearGradient id="landmass" x1=".1" y1=".15" x2="1" y2="1"><stop stop-color="#9ca995"/><stop offset=".44" stop-color="#60735c"/><stop offset="1" stop-color="#ae764b"/></linearGradient>
+   <radialGradient id="moonstone" cx=".21" cy=".25" r=".8"><stop stop-color="#e9e4cd"/><stop offset=".69" stop-color="#657187"/><stop offset="1" stop-color="#1b2841"/></radialGradient>
+   <path id="landline" d="M-3 78L24 91 33 87 36 95 60 84 71 85 79 77 90 81 115 65 146 67 160 75 187 71 208 78 216 85 246 88 238 97 197 109 150 104 125 123 151 130 137 143 125 143 114 138 120 151 100 158 86 142 67 149 52 171 48 200 28 179 17 184 0 199Z"/>
+   </defs>
+   <rect width="400" height="206" fill="url(#ocean)"/>
+   <path d="M0 83Q160 6 411 83" fill="none" stroke="#41c6fd" opacity=".5" stroke-width="2"/>
+   <g stroke="none" fill="#ccc8b1"><circle cx="330" cy="28" r="30" fill="url(#moonstone)"/><circle cx="318" cy="29" r="6" opacity=".3"/><circle cx="331" cy="12" r="5" opacity=".5"/></g>
+   <g id="dust"></g>
+   <ellipse cx="198" cy="38" rx="120" ry="19" transform="rotate(-14 198 38)" fill="none" stroke="#98d5ef" stroke-width=".75" opacity=".48"/>
+   <use href="#landline" stroke="#89d8bf" stroke-width="12" opacity=".17"/>
+   <use href="#landline" fill="url(#landmass)" stroke="#a9dbbf" stroke-width="2"/>
+   <g id="lines"></g>
+   <g stroke="none">
+    <path fill="#bd8553" d="M-2 117 28 128 69 123 102 133 88 141 68 148 37 167 0 162Z"/>
+    <path fill="#4b665f" d="m55 109 38-35 11 13 26-39 24 25 20-15 37 40-39-4Z"/>
+    <path fill="#c4d9d8" d="m74 91 19-17 12 13 25-39 23 25 21-15 21 24-20-7-6 5-12-4-15 12-9-10-11 12-8-4-8 8-11-11Z"/>
+    <path fill="#fff" d="m111 78 19-30 18 20-10-1-3 7-4-10-10 11-1-6Zm49-8 14-12 11 13-12-5-4 5-3-5Z"/>
+   </g>
+   <g id="islets"></g><rect width="400" height="206" fill="url(#grain)"/>
+   <path d="M56 128Q117 112 147 169Q198 193 268 143Q300 99 146 84 Q109 54 197 27 Q235 4 328 28" fill="none" stroke="#fff6ca" stroke-width="1.2" stroke-dasharray="3 4"/>
+  </svg>
+  </div>
+  <div class="fleetTitle"><b id="regionName"></b><span id="fleetCount"></span><button id="civilAtlasCompact">民航客机</button></div>
+  <div id="departures"></div>
+  <div id="options"></div>
+  <div id="startBlock"><div id="navalOps" hidden><button id="launchDeck"></button><button id="recoverDeck"></button></div><div id="missions" hidden><button id="fromField"></button><button id="onFinal">进近降落 <kbd>O</kbd></button><button id="terminal" hidden title="从轨道推算至最后进近，可随时接管">末段回收</button></div>
+  <div class="exitRow"><button id="worldLaunch" hidden>群岛驾驶</button><button id="relay" title="五地换乘，累计通过 35 道航标">环球接力</button><button id="race">航标挑战</button><button class="go" id="depart"><span id="departLabel">出发</span> <svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></div></div>
+ </aside>
+ <div id="featured"><small id="regionCode"></small><h1 id="modelName"></h1><span id="costume"></span><span id="bestScore"></span>
+   <button id="jobLaunch"></button>
+   <div id="songBar">
+    <button id="songToggle" aria-label="背景音乐" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
+    <div id="songData"><b id="songTitle"></b><em id="songStyle"></em></div>
+    <input id="songVolume" aria-label="背景音乐音量" type="range" min="0" max="100" step="1" value="78">
+    <output id="songLevel" for="songVolume">78%</output>
+   </div>
+  </div>
+</section>
+
+<style>
+#atlas [hidden]#civilFleet,#atlas #civilFleet [hidden]{display:none!important}
+#atlas :is(#civilAtlas,#civilAtlasCompact){height:31px;padding:0 8px;color:#99f2dc;font-size:12px;font-weight:850;background:#68ead418}
+#atlas #civilAtlasCompact{display:none}
+#atlas .atlasTitle{gap:7px}
+#atlas #armoryAtlas{margin-left:0}
+#atlas #civilAtlas{margin-left:auto}
+#atlas .atlasTitle small{letter-spacing:1.05px;white-space:nowrap}
+#atlas .atlasTitle h2{font-size:20px;white-space:nowrap}
+#atlas #closeAtlas{flex-shrink:0}
+#atlas.civilBrowsing :is(#panel,#featured,#closeMapMobile){display:none!important}
+#atlas.civilBrowsing{background:linear-gradient(110deg,#160e2288,transparent 58%),linear-gradient(#13192c55,transparent 24%,transparent 70%,#0b0d24b3)}
+#civilFleet{position:absolute;inset:0;container:civil / size}
+#civilFleet *{min-width:0;min-height:0}
+#civilFleet[data-waiting]{background:linear-gradient(115deg,#221b32,#2b3652)}
+#civilFleet[data-waiting] #civilInfo:after{content:'正在准备机型预览…';display:block;margin-top:14px;font-size:13px}
+#civilFleet button{color:inherit;font:inherit;font-weight:700;cursor:pointer;background:#ffffff0a;border-radius:4px;border:1px solid #ffffff19;pointer-events:auto;touch-action:manipulation;padding:9px 12px;gap:5px}
+#civilFleet button:hover{background:#ffffff21}
+#civilFleet button:disabled{cursor:default;opacity:.46}
+#civilFleet button:focus-visible,#civilFleet :is(input,select):focus{outline:2px solid #ffc085;outline-offset:1px}
+#civilFleet .airframes{--pad:16px;position:absolute;left:max(20px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);display:grid;grid-template-rows:auto auto auto 1fr auto;gap:10px;padding:var(--pad);width:clamp(322px,31cqw,438px);height:min(734px,94%);color:#fff;font:600 13px/1.4 system-ui;pointer-events:auto;overflow:hidden;background:linear-gradient(135deg,#2f213cf9,#150e23fc);border:1px solid #fce8ff3d;border-top:3px solid #ff6c9b;border-radius:6px;box-shadow:0 14px 65px #0a041a66}
+.airframes>div,#civilViews,#civilLabel{display:flex;align-items:center;gap:6px}
+#civilLabel strong{font-size:20px;letter-spacing:.075em;flex:1;margin-left:4px}
+#civilLabel small{font:700 12px monospace;color:#ffca8c;margin-right:7px}
+#civilFleet :is(#civilBack,#civilClose){width:31px;height:31px;font-size:21px}
+#civilFleet :is(input,select){appearance:auto;box-sizing:border-box;background:#100e1fc9;color:white;border:1px solid #ffffff25;border-radius:4px;outline:none;pointer-events:auto;touch-action:auto;user-select:auto;font:inherit;padding:8px}
+#civilFleet #civilSearch{cursor:text;width:100%;appearance:none}
+#civilFleet #civilMake{width:43%;cursor:pointer}
+#civilFleet .airClasses{gap:4px}
+#civilFleet .airClasses button{white-space:nowrap;flex:1;padding:6px 0;font-size:12px;border:none}
+#civilFleet .airClasses button[aria-pressed=true]{color:#26152b;background:#ff94b4}
+#civilList{display:block;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a86d89 #ffffff08}
+#civilFleet #civilList button{display:grid;grid-template-columns:49px minmax(0,1fr) auto;width:100%;background:none;border:none;border-radius:0;border-bottom:1px solid #ffffff0e;justify-content:stretch;text-align:left;gap:4px;touch-action:pan-y;min-height:44px;padding:9px 8px}
+#civilFleet #civilList button:hover{background:#ffffff09}
+#civilList b{font-size:14px;text-overflow:ellipsis;overflow:hidden}
+#civilList span{font:700 12px monospace;color:#a1b1c8}
+#civilList em{font-style:normal;font-size:11px;font-weight:500;color:#b7b4c7}
+#civilList p{color:#e2cbdf;margin:20% 0;text-align:center}
+#civilFleet #civilList [aria-pressed=true]{background:#ff63972a;color:#ffafca;box-shadow:inset 3px 0 #ff70a3}
+#civilList [aria-pressed=true] :is(span,em){color:inherit}
+#civilFleet .airStart{border-top:1px solid #ffffff18;padding-top:10px}
+#civilFleet .airStart button{flex:1}
+#civilFleet #civilLaunch{background:linear-gradient(120deg,#ff9da5,#ff6397);color:#200e23;flex:1.35}
+#civilInfo{position:absolute;right:max(3.5%,env(safe-area-inset-right));top:6%;max-width:54%;text-shadow:0 2px 12px #121128b3;text-align:right}
+#civilInfo small{font:800 13px system-ui;color:#ffdda5;letter-spacing:.06em}
+#civilInfo h2{line-height:1.12;margin:5px 0 8px;font-size:clamp(26px,4cqw,60px);font-weight:950;font-style:italic}
+#civilInfo span{font-size:14px}
+#civilViews{position:absolute;right:max(3.5%,env(safe-area-inset-right));bottom:6%;font:600 12px system-ui;background:#100d20b0;border-radius:5px;padding:4px;gap:0}
+#civilFleet #civilViews button{background:none;border:none}
+#civilFleet #civilViews button[aria-pressed=true]{background:#ffffff18;color:#ffca8c}
+#civilViews span{padding:0 10px;color:#cac5d7;font-weight:500}
+@media(max-aspect-ratio:117/100){html:not([data-sideways]) #atlas #civilAtlasCompact{display:flex}}
+@media(min-aspect-ratio:100/117){html[data-sideways] #atlas #civilAtlasCompact{display:flex}}
+@container civil (max-height:530px) or (max-width:950px){
+ #civilFleet .airframes{top:2%;height:96%;width:clamp(258px,35cqw,340px);transform:none;left:max(9px,env(safe-area-inset-left));padding:9px;gap:6px;font-size:12px}
+ #civilFleet :is(input,select){font-size:11px;padding:6px}
+ #civilLabel strong{font-size:16px}
+ #civilFleet :is(#civilBack,#civilClose){height:27px;width:27px}
+ #civilFleet .airClasses button{font-size:10px}
+ #civilFleet #civilList button{grid-template-columns:42px minmax(0,1fr) auto;min-height:35px;padding:7px}
+ #civilList b{font-size:12px}
+ #civilList span,#civilList em{font-size:10px}
+ #civilFleet .airStart{padding-top:7px}
+ #civilFleet button{padding:7px}
+ #civilInfo h2{font-size:24px;margin:1px 0}
+ #civilInfo span,#civilInfo small{font-size:10px}
+ #civilInfo{top:5%}
+ #civilViews{bottom:4%;font-size:11px}
+ #civilViews span{display:none}
+}
+@container civil (max-aspect-ratio:117/100){
+ #civilFleet .airframes{width:96%;left:2%;top:auto;bottom:1%;height:48%;transform:none;padding:8px;gap:6px}
+ #civilInfo{top:2%;left:4%;right:auto;max-width:92%;text-align:left}
+ #civilViews{bottom:51%;right:3%}
+ #civilViews span{display:none}
+}
+</style>

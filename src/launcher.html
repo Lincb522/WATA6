@@ -1,0 +1,36 @@
+<section id="loading" aria-label="WATA6 游戏启动" data-edition="__RELEASE__">
+ <div id="reelArt" class="coverArt" aria-hidden="true"><img src="__ART_riders__" alt="" fetchpriority="high"></div>
+ <div class="edition"><i></i><span>ZIJIU522</span><b>VERSION __RELEASE__</b></div>
+ <button class="soundRoute" id="bootRoute" type="button" hidden>开启兼容播放</button>
+ <div class="bootMark"><svg aria-hidden="true" viewBox="0 0 425 159"><use href="#winglogo"/></svg><strong>WATA6</strong><em>Sunset Rush</em></div>
+ <div id="coverLabel"><div class="coverPlace"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>上海 · 浦江</span></div><h1>落日追风</h1></div>
+ <div class="bootActions">
+  <button id="bootNotes" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 3h13v18H6a2 2 0 0 1-2-2zM17 8h4v11a2 2 0 0 1-2 2h-2M8 8h5M8 12h5M8 16h3"/></svg>更新日志</button>
+  <button id="bootSound" aria-pressed="false" title="切换声音 (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4.5v15L7 15H3Z"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg><span>开启声音</span></button>
+ </div>
+ <div id="coverSelector" role="group" aria-label="启动画面">
+  <div class="artIndex"><span id="artNo">01</span><span class="indexLine"></span><span id="artOf">06</span>
+   <button class="playArt" aria-label="暂停轮播" title="暂停轮播"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12"/></svg></button>
+  </div>
+  <div id="artList"><!--SLIDES--></div>
+ </div>
+ <div class="bootConsole" role="status">
+  <div class="bootLine"><b id="bootHeading">准备进入世界</b><span id="bootNumber">2%</span>
+   <button id="skipWarm" hidden>跳过本次预热</button>
+   <button id="enterWata" hidden>进入世界 <span>↗</span></button>
+  </div>
+  <progress id="bootProgress" aria-label="加载进度" value=".02" max="1"></progress>
+  <div class="bootMeta"><div id="shaderStatus">载入场景与材质</div><div id="bootProfile"></div><small id="bootBackend"></small></div>
+ </div>
+</section>
+<dialog id="coverGallery" aria-label="启动画廊"><button id="exitArt" aria-label="关闭画廊">×</button></dialog>
+<dialog id="releaseNotes" aria-labelledby="logHeading">
+ <div class="newsHead"><div><span>WATA6　 /　 VERSION __RELEASE__</span><h2 id="logHeading">更新日志</h2></div>
+  <button id="exitNotes" aria-label="关闭更新日志" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+ </div>
+ <div class="newsBody">
+  <div class="newsTabs" role="group" aria-label="日志目录"></div>
+  <div class="newsText" tabindex="0"><!--NOTES--></div>
+ </div>
+</dialog>
+<script>/*LAUNCH_SCRIPT*/</script>

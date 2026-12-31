@@ -1,0 +1,53 @@
+#addressUI{position:absolute;inset:0;z-index:16;pointer-events:none;color:#fff2e9;font:600 13px/1.4 system-ui,sans-serif;--pink:#ff759f;--ice:#7df7e1}
+#addressUI [hidden],body:not(.walking) #addressUI,body:is(.phoneOpen,.chartOpen,.clean) #addressUI,body:has(dialog[open]) #addressUI{display:none!important}
+#addressUI button{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;color:inherit;font:inherit;cursor:pointer;border:1px solid #ffffff38;background:#382e40;border-radius:5px;min-height:32px;padding:0 10px}
+#addressUI button:hover:not(:disabled){color:#20152a;background:#fff2e2}
+#addressUI button:disabled{opacity:.6;cursor:default}
+#addressUI button:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#addressUI #roomAction{position:absolute;bottom:calc(16% + 29px);left:50%;transform:translateX(-50%);background:#19101fe8;border-color:#ffd3a561;color:white;gap:12px;border-radius:6px;border-left:4px solid var(--ice);min-height:40px;padding:0 8px 0 13px;box-shadow:0 5px 22px #0c0b2038;max-width:65vw}
+#addressUI #roomAction[data-act=closed]{border-left-color:#e48276}
+#roomAction kbd{color:#231a27;font:900 16px/24px system-ui;background:var(--ice);display:block;border-radius:3px;padding:0 7px}
+#roomNav{position:absolute;left:max(14px,var(--edge));top:98px;display:flex;gap:12px;align-items:center;background:#100b1ee8;padding:5px 5px 5px 12px;border-left:3px solid var(--pink);border-radius:5px}
+#addressUI #roomLeave{background:#fff1e6;color:#26182a}
+#roomDesk{pointer-events:auto;position:absolute;top:50%;right:max(4vw,env(safe-area-inset-right));transform:translateY(-50%);width:min(360px,44vw);max-height:82%;padding:17px;background:linear-gradient(137deg,#291b30fa,#12101dfc);border:1px solid #fbf9ff36;border-top:3px solid var(--pink);border-radius:6px;box-shadow:0 15px 48px #120a2066;display:flex;flex-direction:column;gap:10px}
+#roomDesk header,#roomDesk footer,#roomItems>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#roomDesk header small{color:var(--pink);font:900 11px/1.3 system-ui;letter-spacing:1.35px}
+#roomDesk h3{font-size:21px;line-height:1.35;margin:3px 0 0}
+#roomDesk #roomClose{font-size:22px}
+#roomSpeech{margin:0;font-size:13px;line-height:1.5;color:#fce3c6}
+#roomItems{overflow-y:auto;min-height:56px;overscroll-behavior:contain;touch-action:pan-y}
+#roomItems>div{padding:9px 0;border-top:1px solid #ffe4ea24}
+#roomItems small{display:block;color:#b6b0c1;font-size:11px;font-weight:500}
+#roomItems button{background:var(--pink);color:#200f1c;min-width:68px;border:0}
+#roomDesk footer{padding-top:9px;border-top:1px solid #ffe4ea24}
+#roomDesk footer button{font-size:12px}
+#roomBalance{margin-right:auto;color:var(--ice);font:italic 850 18px/1.1 system-ui}
+body.inAddress :is(#explorer,#phoneKey,#kit,#footActions #attack,#aimDown,#sprint,#leap,#reticle,#blood,#takeItem,#dropItem){display:none!important}
+body.talkingInside :is(.hud,#roomNav,#roomAction,#onFoot){display:none!important}
+body.talkingInside #addressUI{pointer-events:auto;background:linear-gradient(90deg,#0b071312 50%,#0b071374)}
+@media(max-height:610px),(max-width:830px){
+ #roomNav{top:57px;font-size:11px;gap:6px;padding:3px 3px 3px 7px}
+ #addressUI #roomAction{bottom:calc(17% + 13px);max-width:48vw;font-size:12px;min-height:34px}
+ #roomDesk{font-size:12px;gap:5px;padding:10px;max-height:93%;width:min(46vw,340px);right:2vw}
+ #roomDesk h3{font-size:16px;margin:0}
+ #roomSpeech{font-size:11px}
+ #roomDesk header small{font-size:10px}
+ #roomDesk footer{gap:5px;padding-top:6px}
+ #roomDesk footer button{font-size:11px;padding:0 6px}
+ #roomItems>div{padding:5px 0}
+ #roomItems small{font-size:10px}
+ #roomBalance{font-size:14px}
+}
+@media(pointer:coarse){#roomAction kbd{display:none}}
+
+#terminalGuide{position:absolute;left:max(14px,var(--edge));top:148px;padding:10px 15px 11px;border-top:2px solid #ffca68;min-width:180px;background:linear-gradient(112deg,#0b182deb,#11233ae6);color:white;display:grid;gap:3px;border-radius:3px;box-shadow:0 8px 20px #0b0d2b25}
+#terminalGuide span{color:#ffca68;letter-spacing:.035em;font-size:11px}
+#terminalGuide strong{font-size:16px;font-variant-numeric:tabular-nums}
+#terminalGuide small{font-size:12px;color:#c0e3f6}
+@media(max-height:610px),(max-width:830px){
+ #terminalGuide{top:99px;gap:1px;padding:6px 10px;min-width:140px}
+ #terminalGuide span,#terminalGuide small{font-size:10px}
+ #terminalGuide strong{font-size:12px}
+}
+#airportArrow{position:absolute;top:max(16%,70px);left:50%;transform:translateX(-50%);background:#091e35e3;border-bottom:2px solid #ffbf62;color:#ffdda5;letter-spacing:.02em;border-radius:3px;font-size:13px;padding:5px 13px}
+@media(max-height:610px){#airportArrow{top:56px;font-size:11px;padding:4px 8px}}

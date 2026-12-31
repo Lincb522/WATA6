@@ -1,0 +1,120 @@
+/* The existing reticle stays tied to the camera. Feedback sits outside the
+   aperture, leaving the front sight and its target visible on small screens. */
+#onFoot #attack{touch-action:none;user-select:none;-webkit-touch-callout:none}
+#onFoot[data-firing=yes] #attack{background:var(--ice);color:#102a31}
+#onFoot #refill{position:relative}
+#onFoot #refill::after{
+ content:"";position:absolute;left:8%;right:8%;bottom:2px;height:3px;border-radius:4px;
+ background:linear-gradient(90deg,var(--ice) var(--feed,0%),#fff3 var(--feed,0%));opacity:0
+}
+#onFoot:is([data-action=reload],[data-action=pump]) #refill::after{opacity:1}
+#onFoot[data-action=pump] #refill::after{height:2px}
+#onFoot[data-magazine=low] #refill b{color:#ffa371}
+#onFoot[data-magazine=empty]:not([data-action=reload]) #refill b{color:#ff6685}
+#onFoot[data-action=switch] #carry svg{opacity:.55}
+#onFoot[data-aim=aligned] #reticle:not(.confirm){--pip:#ff8492}
+#onFoot[data-aim=blocked] #reticle:not(.confirm){--pip:#ffac51}
+#onFoot[data-aim=blocked] #reticle:not(.confirm)::before{
+ content:"";position:absolute;left:-8px;top:-8px;width:14px;height:14px;
+ border:1px solid var(--pip);border-radius:50%;
+ background:linear-gradient(135deg,transparent 45%,var(--pip) 46% 54%,transparent 55%)
+}
+#onFoot[data-aim=blocked] #reticle:not(.confirm)::after{
+ content:"枪口受阻";position:absolute;left:0;top:22px;transform:translateX(-50%);
+ white-space:nowrap;font-size:11px;font-weight:700;color:#ffcf87;text-shadow:0 1px 3px #000
+}
+#onFoot[data-action=reload] #reticle:not(.confirm){opacity:.52}
+#onFoot #reticle.confirm{--gap:7px;--pip:#fff}
+#onFoot[data-impact=prop] #reticle.confirm{--pip:#ffc485}
+#onFoot[data-impact=down] #reticle.confirm{--pip:#ff497c}
+#onFoot[data-impact=precision] #reticle.confirm{--pip:#ffe771}
+#onFoot #reticle.confirm b{height:8px;width:2px}
+#onFoot[data-impact=down] #strike{color:#ff729e}
+#onFoot[data-impact=precision] #strike{color:#ffeb91}
+#onFoot #strike{margin-top:32px;white-space:nowrap;font-size:12px}
+@media(prefers-reduced-motion:no-preference){
+ #onFoot[data-burst=a] #reticle:not(.confirm) i{animation:wtBoreA .16s ease-out}
+ #onFoot[data-burst=b] #reticle:not(.confirm) i{animation:wtBoreB .16s ease-out}
+ @keyframes wtBoreA{from{box-shadow:0 0 0 1px #ffedb4}to{box-shadow:0 0 0 6px #ffdd7d00}}
+ @keyframes wtBoreB{from{box-shadow:0 0 0 1px #ffedb4}to{box-shadow:0 0 0 6px #ffdd7d00}}
+ #onFoot[data-pulse=a] #reticle.confirm{animation:wtShotA .28s ease-out both}
+ #onFoot[data-pulse=b] #reticle.confirm{animation:wtShotB .28s ease-out both}
+ @keyframes wtShotA{from{transform:rotate(45deg) scale(1.45)}to{transform:rotate(45deg)}}
+ @keyframes wtShotB{from{transform:rotate(45deg) scale(1.45)}to{transform:rotate(45deg)}}
+}
+@media(max-height:460px),(max-width:700px){
+ #onFoot #strike{font-size:10px;margin-top:26px}
+ #onFoot:is([data-action=reload],[data-action=pump]) #refill::after{bottom:1px;height:2px}
+}
+
+/* Portable collection and shared range catalogue */
+#kit #footArmoryOpen{position:absolute;left:0;bottom:calc(100% + 6px);height:34px;background:#231630e8;color:#ffabc8;border:1px solid #ff90b87d;font-weight:900;font-size:13px;padding:0 15px}
+html[data-touch] .walking #kit #footArmoryOpen{position:static;height:100%;font-size:11px;padding:0 8px}
+#footArmory{width:min(968px,96vw);height:min(626px,94dvh);max-width:none;max-height:100dvh;padding:0;margin:auto;inset:0;background:#171523;color:#fff;box-shadow:0 24px 88px #0009;border:1px solid #ffffff32;border-radius:7px;font:600 14px system-ui;touch-action:auto;pointer-events:auto;overflow:hidden}
+#footArmory::backdrop{background:#100a20a8;backdrop-filter:blur(8px)}
+#footArmory[open]{display:grid;grid-template-rows:auto 1fr}
+#footArmory [hidden]{display:none!important}
+#footArmory *{box-sizing:border-box;min-width:0;min-height:0}
+#footArmory :is(button,input,select){font:inherit;cursor:pointer;color:inherit;border:1px solid #ffffff18;background:#ffffff0b;padding:9px 12px;pointer-events:auto;touch-action:manipulation;outline-color:#ff83ab;border-radius:3px}
+#footArmory :is(input,select){padding:9px;width:100%;font-size:13px;user-select:auto;touch-action:auto}
+#footArmory option{color:#181822;background:white}
+#footArmory :is(header,.armActions,.armFilters,.armTabs,.armLens){display:flex;align-items:center;gap:7px}
+#footArmory header{position:static;padding:11px 18px;background:#201c2d;border-bottom:1px solid #ffffff18}
+#footArmory header strong{font-size:20px;font-weight:950;margin-right:12px}
+#footArmory #armExit{font-size:21px;padding:3px 12px}
+#footArmory #armCount{margin-left:auto;padding:0 7px;font:700 13px monospace;color:#ffcd96}
+#footArmory button:is(:hover,:focus-visible){background:#fff2}
+#footArmory .armTabs button[aria-pressed=true],#footArmory #armEquip{background:#ff82ad;color:#201025;font-weight:900}
+#footArmory>section{display:grid;grid-template-columns:32% 1fr}
+#footArmory .armIndex{display:grid;grid-template-rows:auto 1fr;background:#13111e;border-right:1px solid #ffffff16}
+#footArmory .armFilters{padding:12px}
+#footArmory select{flex:0 0 41%}
+#footArmory aside{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#ff86aa3d #151523;padding:0 12px 9px}
+#footArmory aside button{width:100%;display:flex;align-items:center;text-align:left;justify-content:space-between;gap:5px;padding:13px 11px;border:0;border-bottom:1px solid #ffffff0e;background:transparent}
+#footArmory aside button[aria-pressed=true]{background:#ff83ab26;color:#ffacc9;box-shadow:inset 3px 0 #ff82ad}
+#footArmory aside small{color:#b9b6c7;flex-shrink:0}
+#footArmory .armDetail{display:grid;grid-template-rows:1fr auto auto}
+#footArmory .armStage{position:relative;background:linear-gradient(#c8dbfe08 1px,transparent 1px),linear-gradient(90deg,#c8dbfe08 1px,transparent 1px),radial-gradient(ellipse at 49% 39%,#64738a,#384055 58%,#1a1c2b);background-size:39px 39px,39px 39px,auto;overflow:hidden}
+#footArmory canvas{inset:0;position:absolute;width:100%;height:100%;pointer-events:auto;cursor:grab;touch-action:none;filter:drop-shadow(0 8px 7px #09081888)}
+#footArmory canvas:active{cursor:grabbing}
+#footArmory article{position:absolute;left:20px;top:19px;pointer-events:none;text-shadow:0 2px 12px #1119}
+#footArmory article strong{display:block;font:italic 900 clamp(22px,3.1vw,36px)/1.22 system-ui}
+#footArmory article small{color:#ffd399;font-weight:800;letter-spacing:.1em}
+#footArmory .armLens{position:absolute;right:14px;bottom:12px;gap:3px}
+#footArmory .armLens button{background:#10112299;font-size:12px}
+#footArmory .armStage>span{position:absolute;left:21px;bottom:18px;pointer-events:none;color:#d9d7e6;font-size:12px}
+#footArmory footer{position:static;display:grid;grid-template-columns:repeat(5,1fr);padding:16px 19px;gap:12px;font-size:12px;color:#bdbaca}
+#footArmory footer div+div{border-left:1px solid #ffffff20;padding-left:11px}
+#footArmory footer b{display:block;color:white;font-size:16px;margin-top:5px;white-space:nowrap}
+#footArmory .armActions{padding:0 18px 17px}
+#footArmory output{flex:1;color:#ffdcad;font-size:12px}
+#footArmory .armActions button{padding:10px 19px}
+@media(max-height:570px),(max-width:840px){
+ #footArmory{font-size:12px;height:96dvh}
+ #footArmory header{padding:4px 10px}
+ #footArmory header strong{font-size:16px}
+ #footArmory #armExit{padding:1px 10px}
+ #footArmory :is(button,input,select),#footArmory .armFilters{padding:6px}
+ #footArmory :is(input,select){font-size:11px}
+ #footArmory aside{padding:0 6px}
+ #footArmory aside button{padding:9px 7px}
+ #footArmory article{left:11px;top:8px}
+ #footArmory article strong{font-size:19px}
+ #footArmory article small{font-size:10px}
+ #footArmory footer{padding:7px 9px;gap:5px;font-size:10px}
+ #footArmory footer div+div{padding-left:6px}
+ #footArmory footer b{font-size:12px;margin-top:2px}
+ #footArmory .armActions{padding:1px 9px 8px}
+ #footArmory output{font-size:10px}
+ #footArmory .armActions button{padding:7px 11px}
+ #footArmory .armStage>span{font-size:10px;left:11px;bottom:10px}
+ #footArmory .armLens{right:7px;bottom:6px}
+}
+@media(max-width:540px){
+ #footArmory>section{grid-template-columns:1fr;grid-template-rows:31% 1fr}
+ #footArmory #armCount{display:none}
+ #footArmory #armExit{margin-left:auto}
+ #footArmory footer b{font-size:11px}
+ #footArmory .armActions button{padding:6px}
+ #footArmory .armActions output{font-size:9px}
+}

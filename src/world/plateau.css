@@ -1,0 +1,185 @@
+#plateauPanel[hidden],#mapColumns[hidden]{display:none!important}
+#islandMap #plateauSwitch{border-radius:4px;font-weight:800;padding:8px 14px;border:1px solid #f4b4d559;color:#ffb7d8;background:#481d36;white-space:nowrap}
+#islandMap #plateauSwitch:hover,#islandMap #plateauSwitch[aria-pressed=true]{background:#ffc578;color:#241026}
+#plateauPanel{display:grid;grid-template-columns:minmax(0,1fr) min(28vw,280px);gap:16px;height:clamp(230px,59vh,518px);padding:0 21px 18px}
+#plateauView{position:relative;min-width:0;min-height:0;border:1px solid #f8c5de3a;overflow:hidden;background:#131326}
+#plateauView canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#plateauView a{position:absolute;left:13px;bottom:12px;font:10px system-ui;color:#b8b5c9;text-decoration:none}
+#plateauOptions{display:flex;flex-direction:column;gap:10px;min-height:0}
+#plateauSites{overflow:auto;display:flex;flex-direction:column;gap:4px;scrollbar-width:thin;flex:1}
+#plateauSites button{flex:none;display:flex;justify-content:space-between;align-items:center;border-radius:3px;color:#fbf7ff;background:#ffffff0b;height:37px;font-size:13px;padding:0 11px}
+#islandMap #plateauSites [aria-pressed=true]{border-left:3px solid #ff70a5;color:#ff9ec5;background:#ee599728}
+#plateauSites span{color:#d3c8d7;font:10px ui-monospace,monospace}
+#plateauInfo{font-size:12px;color:#eee6fa;line-height:1.7;white-space:pre-line}
+#plateauGo{display:flex;gap:7px}
+#plateauGo button{height:38px;font-weight:800;font-size:13px;flex:1;border-radius:4px;background:#ffffff18}
+#plateauGo #goHigh{background:#ff72a1;color:#210e25;flex:1.35}
+@media(max-height:600px),(max-width:740px){
+ #islandMap #plateauSwitch{font-size:11px;padding:6px 9px}
+ #plateauPanel{height:calc(90vh - 63px);padding:0 10px 10px;gap:8px}
+ html[data-sideways] #plateauPanel{height:calc(90vw - 63px)}
+ #plateauSites button,#plateauGo button{height:31px;font-size:11px}
+ #plateauInfo{font-size:10px}
+ #plateauSites span{font-size:9px}
+ #plateauOptions{gap:5px}
+ #plateauView a{bottom:5px}
+}
+#highOptions{display:flex;gap:7px}
+#islandMap #highOptions button{flex:1;padding:8px 5px;background:#64dfcf22;color:#80fee0;border:1px solid #66cebc55;font-size:12px;font-weight:750}
+#islandMap #highOptions button:hover{background:#64dfcf44}
+@media(max-height:600px){#islandMap #highOptions button{font-size:11px;padding:6px}}
+#islandMap #metroSwitch{border:1px solid #5adebe70;color:#a5fee6;padding:8px 13px;background:#27635952;font-weight:750;white-space:nowrap}
+#islandMap #worldZoom{position:absolute;right:10px;top:36px;display:grid;gap:4px}
+#islandMap #worldZoom button{background:#100e20cc;width:34px;height:34px;font-size:21px;color:white;border:1px solid #ffffff38}
+#continents,#launchCity,#rideOrigins{display:flex;gap:4px}
+#islandMap :is(#continents,#launchCity,#rideOrigins) button{padding:8px 4px;flex:auto;font-size:12px;font-weight:750;background:#ffffff10;white-space:nowrap}
+#islandMap #continents button[aria-pressed=true]{background:#fff3ed;color:#260e24;box-shadow:inset 0 -3px #ff518b}
+#islandMap #drivePort,#islandMap #launchCity button{color:#ffd399;background:#ffbb691d}
+#islandMap #launchCity #goTerminal{background:#7cead72b;color:#99ffeb;border:1px solid #7cead750}
+#islandMap #launchCity [hidden]{display:none!important}
+#ridePort{min-width:0;flex:1.9;color:#fff0d6;background:#271b2d;border:1px solid #ffbb6940;border-radius:3px;font:600 12px system-ui;padding:4px 6px}
+#islandMap #reliefMap{touch-action:none}
+#plateauView a{bottom:7px}
+#plateauSites{overscroll-behavior:contain}
+#plateauPanel{grid-template-rows:minmax(0,1fr)}
+#plateauOptions{position:relative}
+@media (max-height:600px),(max-width:800px){
+ #islandMap #metroSwitch{font-size:11px;padding:6px 10px}
+ #islandMap header{padding:9px 14px;gap:10px}
+ #islandMap header small{font-size:8px}
+ #plateauPanel{grid-template-columns:minmax(0,1fr) min(32vw,245px)}
+ #islandMap :is(#continents,#launchCity,#rideOrigins) button{font-size:11px;padding:5px 4px}
+ #ridePort{font-size:10px}
+ #surfaceTabs,#mapTabs{padding:2px}
+ #mapSide,#garage{gap:4px}
+ #mapSide :is(#mapTabs,#surfaceTabs) button{height:25px}
+ #islandMap #plateauSites button{height:27px}
+ #plateauInfo{line-height:1.35}
+ #plateauView a{font-size:8px;left:6px}
+ #islandMap #visits{display:none}
+ #islandMap #closeChart{margin-left:auto}
+}
+html[data-sideways] #plateauPanel{grid-template-columns:minmax(0,1fr) min(32vh,251px)}
+#islandMap #worldZoom #streetView{font-size:11px;background:#e85586;color:white;font-weight:800}
+
+#roadOptions,#roadActions{display:flex;align-items:center;gap:4px}
+#roadOptions[hidden],#roadActions[hidden],#plateauOptions [hidden]{display:none!important}
+#roadOptions select{font:650 12px system-ui;min-width:0;flex:1;color:#fff8ee;background:#302738;padding:7px 3px;border:1px solid #dfaebe54;border-radius:3px}
+#roadOptions #roadType{color:#ffcf83;flex:1.28}
+#islandMap #roadActions button{padding:10px 6px;font:750 12px system-ui;color:#76efd1;background:#32726761}
+#islandMap #roadActions #roadBegin{flex:1;background:#ff78aa;color:#211023}
+#islandMap #plateauSites button.gateway{font-weight:800;color:#ffda92;border-left:3px solid #ffa270;background:#f5ce7810}
+#islandMap #plateauSites .service span{color:#7bffdc}
+#islandMap #plateauSites button[aria-pressed=true]{background:#702941;color:white;border-color:#ff6ca4}
+#islandMap #plateauSites button[aria-pressed=true] span{color:#fff}
+@media (max-height:600px),(max-width:800px){
+ #roadOptions select,#islandMap #roadActions button{font-size:10px;padding:6px 2px}
+ #islandMap #plateauSites button.gateway span{font-size:8px}
+}
+#sightGo{display:flex;gap:5px}
+#sightList{flex:1;min-width:0;font:700 12px system-ui;padding:6px 2px;color:#fff6d7;background:#2f253e;border:1px solid #f7ddbc47;border-radius:3px}
+#islandMap #sightGo button{padding:6px 8px;font:750 12px system-ui;background:#fc98c225;color:#ffa2cf}
+@media(max-height:600px),(max-width:800px){#sightList,#islandMap #sightGo button{font-size:10px;padding:4px}#plateauOptions{overflow:auto}}
+
+/* Atlas view fits the game's logical landscape viewport, including iOS. */
+#islandMap #worldOverview,#islandMap #atlasTrack,#islandMap #atlasSidebar{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ font:750 13px system-ui;white-space:nowrap;height:35px;min-width:0;
+ color:#93f8dc;background:#103e40;border:1px solid #56ddba7a;padding:0 13px
+}
+#islandMap #worldOverview::before{content:'';width:14px;height:14px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
+#islandMap #worldOverview[aria-pressed=true],#islandMap #worldOverview:hover{background:#89f6d7;color:#182632}
+#islandMap #atlasTrack{background:#642744;color:#ffd8e7;border-color:#ff7ca977}
+#islandMap #atlasSidebar{margin-left:auto;background:#ffffff0b;color:#e8e7f5;border-color:#ffffff22}
+html #islandMap.wideAtlas[open]{
+ width:100dvw;height:100dvh;max-height:100dvh;max-width:100dvw;
+ background:#111425;display:flex;flex-direction:column;overflow:hidden;
+ border:0;border-radius:0;box-sizing:border-box;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+}
+#islandMap.wideAtlas #visits{display:none}
+#islandMap.wideAtlas header{padding:14px 22px;gap:10px;flex:none;background:#18182a;border-bottom:1px solid #ffffff15}
+#islandMap.wideAtlas header>div{width:clamp(128px,16vw,245px);white-space:nowrap}
+#islandMap.wideAtlas header small{letter-spacing:1.6px;color:#a9adbf;font-size:9px}
+#islandMap.wideAtlas header h2{font:850 21px/1.1 system-ui;margin-top:4px;letter-spacing:.09em}
+#islandMap.wideAtlas header #closeChart{margin:0 0 0 5px}
+#islandMap.wideAtlas header :is(#plateauSwitch,#metroSwitch){
+ background:#ffffff09;color:#efebf6;border:1px solid #ffffff18;font:700 13px system-ui;padding:0 13px;height:35px
+}
+#islandMap.wideAtlas header button:hover{filter:brightness(1.22)}
+#islandMap.wideAtlas #plateauPanel{
+ display:grid;flex:1;gap:0;padding:0;height:auto;min-height:0;
+ grid-template-columns:minmax(0,1fr) clamp(252px,22vw,338px)
+}
+#islandMap.wideAtlas #plateauPanel.canvasOnly{grid-template-columns:minmax(0,1fr)}
+#islandMap.wideAtlas .canvasOnly #plateauOptions{display:none}
+#islandMap.wideAtlas #plateauOptions{padding:14px;gap:10px;background:#19192d;border-left:1px solid #ffffff19;min-width:0;overflow:auto}
+#islandMap.wideAtlas #plateauOptions>*{flex-shrink:0}
+#islandMap.wideAtlas #plateauSites{min-height:60px;scrollbar-color:#676884 transparent;flex:1 1 80px}
+#islandMap.wideAtlas #plateauSites button{background:#ffffff04;border-bottom:1px solid #ffffff0c;min-height:38px;font-weight:650;text-align:left}
+#islandMap.wideAtlas #plateauSites button[aria-pressed=true]{color:#ffe0ea;background:#c7397338}
+#islandMap.wideAtlas #plateauSites button:hover{background:#ffffff1a}
+#islandMap.wideAtlas #plateauInfo{background:#0b10219c;color:#eceafa;border-left:2px solid #ff7ca9;padding:6px 10px}
+#islandMap.wideAtlas #plateauView{position:relative;border:0;isolation:isolate}
+#islandMap.wideAtlas #reliefMap{width:100%;height:100%;cursor:grab;outline-offset:-2px;background:#101528}
+#islandMap.wideAtlas #reliefMap:active{cursor:grabbing}
+#islandMap.wideAtlas #worldZoom{top:53px;right:9px;gap:5px}
+#islandMap.wideAtlas #worldZoom button{width:38px;height:36px;background:#17182bef;border:1px solid #ffffff3a;box-shadow:0 1px 6px #0003}
+#islandMap.wideAtlas #worldZoom :is(#streetView,#atlasTarget){font-size:11px;font-weight:800}
+#islandMap.wideAtlas #worldZoom #streetView{background:#c93d71}
+#islandMap.wideAtlas #worldZoom button:hover{background:#3a5164}
+#islandMap.wideAtlas #plateauView a{bottom:6px;color:#a1a3be;line-height:13px}
+#atlasFind{min-width:0;font:600 13px system-ui;border:1px solid #ffffff22;border-radius:4px;background:#111123;color:white;padding:9px 10px;outline-offset:2px}
+#atlasFind::placeholder{color:#aaacbf}
+#atlasLegend{
+ position:absolute;display:flex;gap:17px;align-items:center;left:15px;bottom:34px;
+ font:600 12px system-ui;background:#0a1022ed;border:1px solid #ffffff21;
+ pointer-events:none;white-space:nowrap;color:#f6f7ff;border-radius:4px;padding:10px 14px
+}
+#atlasLegend span{display:flex;align-items:center;gap:6px}
+#atlasLegend span::before{content:'';display:inline-block;width:14px;height:3px;background:#ffdb92}
+#atlasLegend .station::before{width:7px;height:7px;border:2px solid #70f5d7;background:none;border-radius:50%}
+#atlasLegend .national::before{background:#9ae4db}
+#atlasLegend .peak::before{background:#ffe3b0;width:11px;height:10px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#atlasLegend .port::before,#atlasLegend .wild::before{width:8px;height:8px;background:#9bc9ff;transform:rotate(45deg)}
+#atlasLegend .wild::before{background:#bfeba6}
+#atlasLegend .done::before{background:#72ffed}
+#atlasLegend .todo::before{background:#ff72a5}
+#atlasLegend[data-layer=flight]{background:linear-gradient(90deg,#73f7dc var(--progress),#552238 var(--progress)) bottom left/100% 2px no-repeat,#101023ed}
+#atlasLegend strong{font-weight:800}
+@media(max-height:580px),(max-width:920px){
+ #islandMap.wideAtlas #plateauPanel{grid-template-columns:minmax(0,1fr) clamp(216px,30vw,244px)}
+ #islandMap.wideAtlas #plateauOptions{padding:7px;gap:5px}
+ #islandMap.wideAtlas #plateauSites{min-height:32px}
+ #islandMap.wideAtlas #plateauSites button{min-height:29px;font-size:11px;padding-inline:8px}
+ #islandMap.wideAtlas #plateauInfo{font-size:10px;padding:4px 7px;line-height:1.3}
+ #islandMap.wideAtlas #worldZoom{top:44px;right:6px;gap:3px}
+ #islandMap.wideAtlas #worldZoom button{width:33px;height:31px}
+ #islandMap.wideAtlas header{padding:6px 10px;gap:6px}
+ #islandMap.wideAtlas header small{display:none}
+ #islandMap.wideAtlas header>div{width:auto;margin-right:7px}
+ #islandMap.wideAtlas header h2{font-size:16px;margin:0}
+ #islandMap #worldOverview,#islandMap #atlasSidebar,#islandMap #atlasTrack,#islandMap.wideAtlas header :is(#plateauSwitch,#metroSwitch){height:30px;padding:0 9px;font-size:11px}
+ #islandMap.wideAtlas header #closeChart{height:31px;width:31px}
+ #atlasFind{padding:5px 8px;font-size:11px}
+ #atlasLegend{gap:10px;left:7px;bottom:28px;font-size:10px;padding:5px 8px}
+ #atlasLegend span{gap:4px}
+ #atlasLegend span::before{width:10px}
+ #islandMap.wideAtlas :is(#continents,#launchCity,#highOptions,#plateauGo,#sightGo,#roadActions) button{font-size:11px;padding:4px;height:28px}
+}
+@media(max-width:720px){
+ #islandMap.wideAtlas header>div{display:none}
+ #islandMap #worldOverview::before{display:none}
+ #islandMap header{gap:6px}
+ #islandMap header small{display:none}
+ #atlasLegend{gap:7px;left:4px;padding:4px 6px}
+ #atlasLegend[data-layer=flight]{display:grid;grid-template-columns:auto auto;row-gap:2px}
+ #atlasLegend strong{grid-column:1/-1}
+}
+@media(max-width:550px){
+ #islandMap header>div{display:none}
+ #islandMap.wideAtlas #plateauPanel{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 42%}
+ #islandMap.wideAtlas #plateauPanel.canvasOnly{grid-template-rows:minmax(0,1fr)}
+ #islandMap.wideAtlas header :is(#metroSwitch,#worldOverview,#atlasTrack,#atlasSidebar,#plateauSwitch){padding:0 5px}
+ #islandMap.wideAtlas header{gap:4px;padding:5px}
+}

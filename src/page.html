@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#21122e">
+<title>WATA6</title>
+<meta name="version" content="__SEMVER__">
+<link rel="preload" as="image" fetchpriority="high" href="__ART_riders__">
+<meta name="application-name" content="WATA6">
+<meta name="author" content="ZIJIU522">
+<meta name="description" content="骑行、飞行、航海与深潜，在WATA6开启一段实时 3D 环球旅程。开发：ZIJIU522">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%231b1025'/%3E%3Cpath fill='%23ff5e92' fill-rule='evenodd' d='M25 7H55L53 18H28L26 25H48L54 31L50 51L42 57H17L11 51L18 14ZM24 36L22 46H38L40 36Z'/%3E%3C/svg%3E">
+<style id="gameLayout">
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+:root{color-scheme:dark;--gold:#ffce64;--glass:rgba(17,36,44,.41);--edge:clamp(24px,3vw,62px);--row:clamp(24px,3.9vh,54px)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#102936;color:white;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{touch-action:none}
+button,input{margin:0;-webkit-appearance:none;appearance:none;color:inherit;font:inherit;border:none;outline:none;background:none;cursor:pointer;padding:0;touch-action:none}
+button,nav,.row{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+button{font-size:14px;font-weight:600;transition:background .19s ease,transform .2s ease,color .2s ease,opacity .2s}
+button:active,button.down{transform:scale(.93)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#screen,.hud,#loading,#screen canvas,#flash,#veil,.shade{position:fixed;inset:0;width:100%;height:100%}
+#screen canvas{display:block;cursor:grab}
+#screen canvas:active{cursor:grabbing}
+.hud,.shade,#flash,#veil{pointer-events:none}
+.hud{transition:opacity .36s}
+.shade{background:linear-gradient(#001c3447,transparent 18%,transparent 76%,#0c141767)}
+.hud button,.hud input{pointer-events:auto}
+#flash{background:#fffae9;opacity:0}
+#veil{background:#070e14;opacity:0}
+.top,.bottom{position:absolute;left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between}
+.top{top:max(var(--row),env(safe-area-inset-top))}
+.bottom{bottom:max(var(--row),env(safe-area-inset-bottom));align-items:flex-end}
+.logo{width:122px;filter:drop-shadow(0 2px 8px #0b354558);display:flex;align-items:center;gap:7px}
+.wordmark{font-family:STKaiti,"Kaiti SC","Songti SC",serif;font-weight:1000;font-style:italic;font-size:32px;line-height:1.1;letter-spacing:2px;transform:skew(-4deg);white-space:nowrap;-webkit-text-stroke:.65px}
+.logo small{font:700 8px/1 Arial,sans-serif;letter-spacing:2.7px;margin:5px 0 0 5px;display:block}
+.logo>svg{width:51px;height:46px;stroke:none;fill:currentColor}
+.glass{border:1px solid #fff4;background:var(--glass);border-radius:999px;-webkit-backdrop-filter:blur(18px) saturate(137%);backdrop-filter:blur(18px) saturate(137%);box-shadow:0 3px 14px #00162c12,inset 0 1px 0 #ffffff12}
+nav,.actions{position:absolute;left:50%;transform:translateX(-50%);padding:4px}
+nav button{padding:0 19px;height:37px;gap:8px;border-radius:999px;font-size:13px;letter-spacing:.35px}
+nav svg{height:18px;width:18px}
+nav [aria-pressed=true]{background:#fff;color:#172e39;box-shadow:0 2px 5px #0f263320}
+.tools,.drive{display:flex;gap:10px}
+.tools button,.drive button{width:44px;height:44px;position:relative}
+.tools svg{width:20px;height:20px}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#sound[aria-pressed=false]::after{content:"";position:absolute;right:2px;top:2px;background:var(--gold);width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 2px #223b4d3d}
+.dial{position:relative;width:136px;height:98px;filter:drop-shadow(0 2px 7px #10141c66);border:0;display:flex;flex-direction:column;justify-content:end;align-items:center}
+.dial svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+#speed{font:italic 700 47px/.96 "Helvetica Neue",Arial,sans-serif;letter-spacing:-2.2px;font-variant-numeric:tabular-nums;transform:skewX(-5deg);margin-top:28px}
+.dial small{font:700 10px/1 Arial,sans-serif;letter-spacing:2.2px;margin:7px -2px 7px 0}
+#arc{stroke:var(--gold);stroke-width:4.1px}
+#ticks{stroke-width:1.45}
+.actions{bottom:0;display:flex;align-items:center;gap:1px}
+.actions button{gap:9px;min-width:100px;padding:0 16px;height:43px;border-radius:32px;letter-spacing:.4px;font-size:13px}
+.actions i{height:16px;width:1px;background:#fff4}
+.actions [aria-pressed=true],.actions .down{color:var(--gold)}
+kbd{display:flex;align-items:center;justify-content:center;background:#ffffff10;color:white;border:1px solid #ffffff6e;box-shadow:0 1px #fff4;border-radius:4px;min-width:17px;height:17px;font:500 10px/1.1 Arial;letter-spacing:0;padding:2px 3px}
+kbd svg{width:16px;height:12px}
+.drive{align-items:center;gap:9px}
+.drive button{width:50px;height:50px}
+.drive svg{width:23px;height:23px;stroke-width:2.25}
+#faster{background:var(--gold);color:#332716;border-color:#ffdb87}
+.drive button.down{box-shadow:0 0 0 3px #fff8;background:#fff;color:#43311b}
+#faster.down{background:#fff1bf}
+#toast{position:absolute;bottom:calc(var(--row) + 74px);left:50%;transform:translate(-50%,8px);opacity:0;transition:transform .29s,opacity .29s;font-size:13px;line-height:1.5;letter-spacing:.4px;border-radius:22px;padding:8px 16px;text-align:center;white-space:nowrap}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#player{display:none;width:100%;align-items:center;gap:22px;filter:drop-shadow(0 2px 7px #0008)}
+#player button{width:36px;height:40px}
+#player span{font-variant-numeric:tabular-nums;font-size:13px;font-weight:550;letter-spacing:.4px}
+#progress{flex:1;min-width:10px;border-radius:10px;height:28px;background:linear-gradient(to right,#fff 0 var(--played,0%),#ffffff59 var(--played,0%) 100%) left center / 100% 3px no-repeat}
+#progress::-webkit-slider-thumb{appearance:none;border-radius:50%;width:13px;height:13px;background:white;box-shadow:0 1px 6px #10293660}
+#progress::-moz-range-thumb{appearance:none;border-radius:50%;width:13px;height:13px;background:white}
+.movie #player{display:flex}
+.movie .rideOnly,.paused .pauses,.plays,.movie.quiet .hud{opacity:0;pointer-events:none}
+.movie .rideOnly,.paused .pauses,.plays{display:none}
+.movie.paused .plays{display:block;opacity:1}
+.movie #screen canvas{cursor:pointer}
+.movie.quiet .hud *{pointer-events:none}
+.movie.quiet #screen canvas{cursor:none}
+.clean:not(.movie) .hud{opacity:0}.clean:not(.movie) .hud *{pointer-events:none}
+#loading{display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 70% 90%,#548f94,#142e43);transition:opacity .5s;z-index:12;pointer-events:none}
+#loading.hide{opacity:0}
+#loading svg{width:84px;height:66px;fill:currentColor;stroke:none;margin:0 auto}
+#loading small{font-size:10px;letter-spacing:5px;padding:14px 0;animation:glide 1.4s ease-in-out infinite alternate}
+@keyframes glide{to{opacity:.35}}
+@media (hover:hover){.glass:not(#faster):is(button):hover,nav button[aria-pressed=false]:hover,.actions button:hover{background:#20374891}.actions button:hover,nav button[aria-pressed=false]:hover{background-color:#ffffff1f}#faster:hover{background:#ffdc8a}.drive button:hover,.tools button:hover{transform:translateY(-2px)}}
+@media(max-width:940px){.actions kbd{display:none}.actions button{min-width:0;padding:0 15px}.drive button{width:44px;height:44px}.dial{width:115px;height:83px}#speed{font-size:37px}.tools,.drive{gap:7px}}
+@media(max-width:760px),(max-height:545px){
+ :root{--edge:16px;--row:16px}
+ .tools button{width:38px;height:38px}.tools svg{width:18px;height:18px}.logo{gap:3px;width:98px}.logo>svg{width:40px;height:34px}.wordmark{font-size:25px}.logo small{font-size:7px;letter-spacing:1.9px;margin:3px 0 0 2px}
+ nav button{height:32px;padding:0 12px;font-size:12px;gap:5px}nav svg{width:16px;height:16px}
+ .actions button{height:36px;padding:0 12px;font-size:12px;gap:5px}.actions svg{width:18px;height:18px}
+ .dial{width:94px;height:68px}#speed{font-size:32px}.dial small{font-size:8px;margin:3px 0}
+ .drive button{width:41px;height:41px}
+}
+@media(max-width:640px){
+ .logo>svg{display:none}.logo .wordmark{font-size:24px}
+ .actions span{display:none}.actions button{padding:0 11px}
+ .tools{gap:5px}#capture{display:none}nav button{padding:0 10px;gap:5px}nav{left:47%}
+ #player{gap:10px}#player span{font-size:11px}
+}
+@media(max-width:535px) and (orientation:portrait){
+ :root{--row:24px;--edge:19px}
+ .top{top:calc(16px + env(safe-area-inset-top))}.bottom{bottom:calc(22px + env(safe-area-inset-bottom))}
+ .logo>svg{display:block}.logo{gap:4px}#capture{display:flex}
+ nav{top:58px;left:50%}nav button{padding:0 15px}
+ .actions{bottom:96px}.actions span{display:block}.actions button{gap:8px;padding:0 17px;height:39px}
+ .drive button{width:46px;height:46px}.drive{gap:8px}.dial{width:100px;height:72px}
+ #toast{bottom:calc(var(--row) + 164px + env(safe-area-inset-bottom))}
+}
+@media(max-width:375px){.drive button{width:40px;height:40px}.actions button{padding:0 11px}}
+@media(max-height:445px){:root{--row:11px;--edge:18px}nav button{height:28px}.tools button{height:34px;width:34px}.actions button{height:32px}.dial{width:87px;height:63px}.drive button{width:39px;height:39px}.actions kbd{display:none}}
+#credit{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.ended #credit{display:flex;flex-direction:column;align-items:center;animation:rise .68s ease-out}
+#credit>svg{width:76px;height:56px;stroke:none;fill:white;margin-bottom:10px}
+#credit .wordmark{font-size:52px;letter-spacing:7px}
+#credit small{font:600 11px Arial;letter-spacing:6.1px;margin:12px 0 36px}
+#credit button{height:44px;padding:0 19px;gap:9px}
+.ended .logo{opacity:0}
+@keyframes rise{from{opacity:0;transform:translate(-50%,-44%)}}
+
+.top{z-index:2}
+#weather{width:auto;gap:8px;padding:0 15px;font-size:13px}
+#weather>svg:first-child{color:#ffdb89}
+#weather .downMark{width:11px;height:11px;transition:transform .2s}
+#weather[aria-expanded=true] .downMark{transform:rotate(180deg)}
+#skyMenu{position:absolute;right:0;top:calc(100% + 14px);border-radius:23px;width:min(324px,92vw);padding:10px;background:rgba(13,32,43,.76);box-shadow:0 20px 62px #0417273b,inset 0 1px 0 #ffffff15;pointer-events:auto}
+#weatherGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#skyMenu button{border-radius:14px;font-weight:500;font-size:13px;letter-spacing:1px}
+#weatherGrid button{height:68px;flex-direction:column;gap:7px}
+#weatherGrid button:hover,#weatherAuto:hover{background:#ffffff15}
+#weatherGrid button[aria-pressed=true]{color:#1b303a;background:linear-gradient(140deg,#ffeaaf,#ffcd6b)}
+#weatherGrid svg{width:24px;height:24px;stroke-width:1.58}
+.movie #skyMenu:after{display:none}
+#skyMenu:after{content:'';display:block;height:1px;background:#ffffff26;position:absolute;top:159px;left:19px;right:19px}
+#skyMenu #seaView{gap:8px;width:100%;padding:0 13px;justify-content:flex-start;margin-top:14px;height:38px}
+#seaView svg{width:18px}
+#seaView svg:last-child{margin-left:auto;width:16px;opacity:.75}
+#seaView:hover{background:#ffffff15}
+#weatherAuto{margin-top:2px;padding:0 13px;width:100%;height:41px;justify-content:space-between}
+#weatherAuto i{width:34px;background:#ffffff42;border-radius:20px;padding:3px}
+#weatherAuto i:before{content:'';display:block;width:14px;height:14px;background:white;border-radius:50%;transition:transform .24s}
+#weatherAuto[aria-pressed=true] i{background:var(--gold)}
+#weatherAuto[aria-pressed=true] i:before{transform:translateX(14px);background:#253440}
+@media(min-width:536px) and (max-width:856px),(max-width:360px){
+ #weather{padding:0;aspect-ratio:1}
+ #weather span,#weather .downMark{display:none}
+}
+@media(max-width:580px) and (orientation:landscape){
+ nav{left:45%}nav button{padding:0 8px}nav svg{display:none}
+}
+@media(max-width:535px) and (orientation:portrait){#skyMenu{top:112px}#weather{gap:6px;padding:0 11px}}
+@media(max-height:370px){#weatherGrid button{height:49px;gap:4px}#weatherGrid svg{width:17px;height:17px}}
+@media(max-width:535px) and (orientation:portrait){
+ #skyMenu{top:107px;right:50%;transform:translateX(50%);width:calc(100vw - 26px);padding:8px;border-radius:19px}
+ #weatherGrid{grid-template-columns:repeat(4,1fr);gap:2px}
+ #weatherGrid button{height:55px;gap:5px}
+ #weatherGrid svg{height:20px;width:20px}
+ #skyMenu button{font-size:12px}
+ #skyMenu:after{top:127px}
+ #skyMenu #seaView,#skyMenu #weatherAuto{display:inline-flex;vertical-align:middle;letter-spacing:0;width:48%;margin-top:12px;height:35px;padding:0 10px}
+ .movie #skyMenu #seaView{display:none}
+ .movie #skyMenu #weatherAuto{width:100%;margin-top:4px}
+}
+@media(max-height:370px){
+ #skyMenu{padding:6px}
+ #skyMenu:after{display:none}
+ #skyMenu #seaView,#weatherAuto{margin-top:2px;height:33px}
+}
+@media(min-width:536px) and (max-width:1050px){.actions kbd{display:none}.actions button{min-width:0;padding:0 11px;gap:6px}}
+@media(min-width:536px) and (max-width:762px){.actions span{display:none}}
+@media(max-width:535px){.actions button{padding:0 10px;gap:5px}}
+@media(max-width:345px){.actions button{padding:0 8px}}
+body:not(.air) .airOnly{display:none}
+.air #speed{font-size:34px;font-variant-numeric:tabular-nums}
+.air #whale[aria-pressed=true]{color:#ffdc8a}
+nav{white-space:nowrap}
+nav button{padding:0 16px}
+#glide span{min-width:53px}
+@media(max-width:1000px){nav button{padding:0 12px;gap:5px}.air .actions kbd{display:none}}
+@media(min-width:536px) and (max-width:944px){nav button{padding:0 11px;font-size:12px}.air .actions span{display:none}#weather{padding:0;aspect-ratio:1}#weather span,#weather .downMark{display:none}}
+@media(min-width:536px) and (max-width:785px){nav button{padding:0 10px}nav svg{display:none}nav{left:46%} .air .actions button{padding:0 9px}}
+@media(min-width:536px) and (max-width:655px){nav button{padding:0 6px}nav{left:42%}.actions button,.air .actions button{padding:0 8px}}
+@media(min-width:536px) and (max-width:609px){.actions{left:43%}.air .actions{left:41.8%}}
+@media(max-width:535px){nav button{padding:0 10px;gap:4px}.air #speed{font-size:26px}.air .actions button{padding:0 8px;gap:4px}}
+@media(max-width:362px){nav button{padding:0 8px}.air .actions button{padding:0 6px}.air .actions svg{width:16px;height:16px}}
+@media(max-width:535px) and (orientation:landscape){nav{top:46px;left:50%}.actions button,.air .actions button{padding:0 5px}.actions{left:39%}}
+.lab{display:none;pointer-events:none;position:fixed;inset:0;z-index:5;color:white}
+.studio .lab{display:block}.studio .hud,.studio #veil{visibility:hidden}
+.studio #screen canvas{cursor:crosshair}.lab button,.lab input,.bench{pointer-events:auto}
+#matte{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 120vmax rgba(2,8,13,.93);outline:1px solid #fffc}
+#matte.grid{background-image:linear-gradient(to right,transparent calc(100% - 1px),#fff8 100%),linear-gradient(to bottom,transparent calc(100% - 1px),#fff8 100%);background-size:33.333% 33.333%}
+#focusPoint{position:absolute;width:45px;height:45px;border:1.7px solid #ffdd79;border-radius:10px;box-shadow:0 1px 2px #0a1e2a30;transform:translate(-50%,-50%)}
+.labHead{display:flex;align-items:center;justify-content:space-between;position:absolute;inset:max(var(--row),env(safe-area-inset-top)) var(--edge) auto}
+#studioExit,.labTools{display:flex;align-items:center;height:43px;padding:0 13px;gap:5px}
+#studioExit svg{width:16px}.labTools button{font-size:13px;height:39px;padding:0 10px}
+.labTools [aria-pressed=true]{color:var(--gold)}
+.bench{position:absolute;display:grid;align-items:center;grid-template-columns:1fr auto;column-gap:25px;row-gap:4px;bottom:max(var(--row),env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:29px;padding:16px 21px;max-width:94vw;background:#0b202ccc}
+.lenses{display:flex;gap:26px}
+.bench label{display:flex;align-items:center;gap:8px;font-size:12px;white-space:nowrap}
+.bench input{width:clamp(73px,10vw,151px);height:22px;background:linear-gradient(#ffffff72,#ffffff72) center/100% 2px no-repeat;cursor:pointer}
+.bench input::-webkit-slider-thumb{appearance:none;background:white;border-radius:50%;width:14px;height:14px}
+.bench output{min-width:39px;font:500 12px/1.2 monospace;color:#ffe8aa}
+.bench small{font-size:11px;letter-spacing:1px;color:#ffffffbe}
+#shutter{grid-column:2;grid-row:1/3;border-radius:50%;background:var(--gold);color:#1e2e39;height:48px;width:48px;outline:2px solid #ffdc90;outline-offset:3px}
+#shutter svg{width:24px;height:24px}
+@media(max-width:1130px){#capture{display:none}}
+@media(min-width:536px) and (max-width:1000px){#weather{padding:0;aspect-ratio:1}#weather span,#weather .downMark{display:none}}
+@media(max-width:800px){.bench{column-gap:19px;padding:12px 18px}.lenses{display:grid;gap:3px}.bench input{width:min(35vw,190px)}.bench label{gap:7px}.bench small{font-size:10px;letter-spacing:.2px}.labTools button{padding:0 7px}#shutter{width:41px;height:41px}}
+@media(max-width:655px) and (min-width:536px){#full{display:none}}
+@media(max-width:360px){#full{display:none}.labHead{left:12px;right:12px}.labTools{padding:0 6px}.bench input{width:29vw}}
+@media(max-width:535px) and (orientation:portrait) and (min-width:410px){#capture{display:flex}}
+@media(max-height:435px) and (min-width:600px){.lenses{display:flex;gap:6px}.bench input{width:69px}.bench label{gap:5px}.bench{padding:6px 17px}.bench small{font-size:9px}#shutter{width:34px;height:34px}}
+@media(max-width:535px) and (orientation:portrait){
+ #capture{display:flex}#weather{padding:0;aspect-ratio:1}#weather span,#weather .downMark{display:none}
+}
+@media(max-width:375px){.tools button{width:34px;height:34px}}
+.studio #screen{background:#03070b}
+@media(min-width:1051px) and (max-width:1190px){.air .actions kbd{display:none}.air .actions button{min-width:0;padding:0 13px}}
+.review{display:flex;align-items:center;gap:9px;grid-column:1;grid-row:1}
+.review label{flex:1;min-width:0}
+.bench .review input{width:0;flex:1;min-width:0}
+.review output{text-align:right;min-width:51px}
+#peak{padding:3px 10px;border-radius:14px;color:#ffe2a0;font-size:12px;background:#ffdb7424;white-space:nowrap}
+#peak[hidden]{display:none}
+#shutter{grid-row:1/4}
+@media(max-width:800px){.review,.review label{gap:6px}#peak{padding:4px 7px}.review output{font-size:11px;min-width:46px}}
+@media(max-height:440px){.bench small{display:none}.bench{row-gap:2px}.bench input{height:19px}}
+#grade{margin:6px 5px 1px;display:flex;align-items:center;border-top:1px solid #ffffff24;gap:3px;padding:9px 3px 2px 8px}
+#grade span{font-size:13px;letter-spacing:.4px;font-weight:500;margin-right:auto}
+#grade button{padding:0 13px;height:31px;border:1px solid transparent;font-size:12px;letter-spacing:.6px}
+#grade button[aria-pressed=true]{background:#ffda8b25;color:#ffdf99;border-color:#ffdc914a}
+#grade button:hover{background-color:#ffffff1c}
+@media (max-height:440px){#skyMenu{max-height:calc(100svh - 84px);overflow:auto;touch-action:pan-y}#grade{margin-top:3px;padding:5px 5px 1px}#grade button{height:27px}}
+@media(max-width:535px) and (orientation:landscape){#skyMenu{top:78px;max-height:calc(100svh - 101px)}}
+#deviceInfo{font:500 11px/1.45 ui-monospace,monospace;text-align:right;font-variant-numeric:tabular-nums;color:#d5e8f5;letter-spacing:.5px;padding:5px 15px 4px}
+@media(max-height:375px){#deviceInfo{font-size:10px;line-height:1;padding:3px 11px 1px}#skyMenu{max-height:calc(100svh - 71px)}#weatherGrid button{height:46px}}
+/*EXPEDITION_STYLE*/
+/*PLATEAU_STYLE*/
+/*INTERIORS_STYLE*/
+/*WATA_STYLE*/
+/*PHONE_STYLE*/
+/*CUSTODY_STYLE*/
+/*PICKUPS_STYLE*/
+/*STREET_STYLE*/
+/*WEAPONS_STYLE*/
+/*RECOVERY_STYLE*/
+/*PRACTICE_STYLE*/
+/*LAUNCHER_STYLE*/
+/*PLAY_STYLE*/
+.vacuum #skyMenu #weatherGrid,.vacuum #skyMenu #weatherAuto,.tour #skyMenu #seaView,.tour #skyMenu:after{display:none}
+.vacuum #grade{border:none;margin-top:0}
+</style>
+<script>
+// Reflow the whole UI using the physical landscape dimensions, even inside
+// portrait-only in-app browsers. All pointer events keep native hit testing.
+// When iOS rotates, switch to the original stylesheet and the native viewport.
+(()=>{
+ const sheet=document.getElementById('gameLayout'),native=sheet.textContent
+ const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0
+ if(!touch)return
+ const doc=document.documentElement
+ doc.dataset.touch=''
+ const edges={left:'top',right:'bottom',top:'right',bottom:'left'}
+ let sideways
+ function reflow(){
+   const rotated=innerHeight>innerWidth
+   if(rotated===doc.hasAttribute('data-sideways'))return
+   if(rotated&&!sideways)sideways=native
+     .replace(/@media([^{]*)\{/g,rule=>rule.replace(/(min|max)-(width|height)/g,(_,m,v)=>m+'-'+(v==='width'?'height':'width'))
+       .replace(/(min|max)-aspect-ratio:\s*(\d+)\s*\/\s*(\d+)/g,(_,m,a,b)=>(m==='min'?'max':'min')+'-aspect-ratio:'+b+'/'+a)
+       .replace(/orientation:\s*(portrait|landscape)/g,(_,v)=>'orientation:'+(v==='portrait'?'landscape':'portrait')))
+     .replace(/(\d)([sld]?v)(h|w)\b/g,(_,n,u,v)=>n+u+(v==='w'?'h':'w'))
+     .replace(/safe-area-inset-(top|right|left|bottom)/g,(_,side)=>'safe-area-inset-'+edges[side])+
+     'body{width:100dvh;height:100dvw;position:absolute;left:100%;top:0;transform-origin:0 0;transform:rotate(90deg)}'+
+     'dialog:is(#islandMap,#about,#displayPanel,#closet,#releaseNotes,#coverGallery,#incident,#experienceHub,#footArmory,#armory){position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(90deg);max-height:94dvw;max-width:96dvh}'+
+     'dialog#coverGallery[open]{max-width:100dvh;max-height:100dvw}'+
+     'dialog::backdrop{inset:0}'
+   doc.toggleAttribute('data-sideways',rotated)
+   sheet.textContent=rotated?sideways:native
+ }
+ addEventListener('resize',reflow);addEventListener('pageshow',reflow);reflow()
+})()
+</script>
+<link rel="license" href="https://spdx.org/licenses/PolyForm-Noncommercial-1.0.0.html">
+<!-- Required Notice: Copyright 2026 ZIJIU522 (WATA6) -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<!--WATA_MARK-->
+<symbol id="cycle" viewBox="0 0 24 24"><circle cx="5.4" cy="16.6" r="4.2"/><circle cx="18.6" cy="16.6" r="4.2"/><path d="m5.4 16.6 4-8.1 3 8.1H5.4m7 0 4.1-8.1H9.4L8.4 6H6.5m12.1 10.6-3.2-12h3.1"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><path d="M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10l-1-4 17.5-4L21 6Zm3.5-5 3 3m3.2-4.4 3 3"/><path d="m10 13 4.5 2.5L10 18Z" fill="currentColor" stroke-width=".6"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M5 7h2l2-3h6l2 3h2q3 0 3 3v8q0 2-2 2H4q-2 0-2-2v-8q0-3 3-3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="feather" viewBox="0 0 24 24"><path d="M4 20 15 9M6 18c-2-4-.4-7.6 2.1-10.1C11.4 4.6 17 3 22 2c-.4 4.2-2 7.5-4 10l-5 1 2.3 1.7C12.8 17.1 10.3 18.4 6 18Z"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M4 17c0-2 2-2.4 2-5.2V9a6 6 0 0 1 12 0v2.8c0 2.8 2 3.2 2 5.2H4m6 3q2 2 4 0M2 9Q2 5 5 3m14 0q3 2 3 6"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><path d="M6.1 8.4C3.6 9.3 2 10.6 2 12c0 2.8 4.5 5 10 5s10-2.2 10-5c0-1.7-1.7-3.2-4.3-4.1M9 14l3 3-3 3"/><circle cx="12" cy="8" r="3.1"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+<symbol id="boost" viewBox="0 0 24 24"><path d="m6 12 6-6 6 6m-12 6 6-6 6 6"/></symbol>
+</defs></svg>
+<div id="screen"><canvas aria-label="WATA6，拖动环绕视角，滚轮缩放，双击回到跟拍视角"></canvas></div>
+<div id="veil"></div><div id="flash"></div>
+<div class="hud">
+ <div class="shade"></div>
+ <header class="top">
+  <button class="logo" id="brand" aria-haspopup="dialog" aria-controls="about" aria-label="选择主角与关于 WATA6" title="选择主角 · 关于 WATA6">
+   <svg aria-hidden="true"><use href="#winglogo"/></svg>
+   <span><span class="wordmark">WATA6</span><small>WATA6</small>
+    <span class="signature"><span>开发：<b>ZIJIU522</b></span></span>
+   </span>
+  </button>
+  <nav class="glass" aria-label="模式">
+   <button id="playCenter" aria-haspopup="dialog" aria-controls="experienceHub" title="玩法中心 (F1)" hidden><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>玩法中心</button>
+   <button id="archipelago" hidden title="世界地图 (4)" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 7-2 7-6 3 2-7z"/></svg>开放世界</button>
+   <button id="tour" title="世界地图与载具 (V)" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15"/></svg>载具库</button>
+   <button id="fastFlight" hidden aria-haspopup="dialog" title="快速登机与降落"><svg viewBox="0 0 24 24"><path d="M9 10 3 7l-1 2 6 5-3 5 2 1 5-4 5 5 2-1-3-7 5-6c2-3-1-5-4-3l-6 6z"/></svg>航班</button>
+   <button id="fastDisaster" hidden aria-haspopup="dialog" title="灾害速玩 · 自定义事件 (F2)"><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2Z M12 9v5m0 2v1"/></svg>灾害</button>
+   <button id="ride" aria-pressed="false"><svg><use href="#cycle"/></svg><span>自由骑行</span></button>
+   <button id="glide" aria-pressed="false" title="越过护栏，飞向海湾 (G)"><svg viewBox="0 0 24 24"><path d="M2 5q7.1.9 10 7 2.9-6.1 10-7-5.7 4.7-8.4 10h-3.2Q7.7 9.7 2 5Z"/><path d="M2 19q2.5-2.2 5 0t5 0t5 0t5 0"/></svg><span>海上滑翔</span></button>
+   <button id="movie" aria-pressed="false"><svg><use href="#film"/></svg>电影模式</button>
+  </nav>
+  <div class="tools">
+   <button class="glass" id="graphics" aria-label="画质设置" title="画质设置 (3)"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button>
+   <button class="glass" id="weather" aria-controls="skyMenu" aria-label="天气" title="切换天气 (T)" aria-expanded="false"></button>
+   <button class="glass" id="sound" aria-label="开启声音" title="开启声音 (M)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3Z"/><path class="off" d="m16 10 5 5m-5 0 5-5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+   <button class="glass" id="studio" title="定格摄影 (Z)" aria-label="定格摄影"><svg viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4"/><circle cx="12" cy="12" r="4.5"/></svg></button>
+   <button class="glass" id="capture" aria-label="保存超清剧照" title="保存超清剧照 (P)"><svg><use href="#camera"/></svg></button>
+   <button class="glass" id="full" title="全屏 (F)" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+  </div>
+  <div id="skyMenu" class="glass" hidden>
+    <div id="weatherGrid" role="group" aria-label="天气"></div>
+    <button id="seaView" class="rideOnly" title="进入或退出贴水视角 (6)"><svg viewBox="0 0 24 24"><path d="M2 11q2-2.5 5 0t5 0 5 0 5 0M2 16q2-2.5 5 0t5 0 5 0 5 0M8 6.5a4.2 4.2 0 0 1 8 0"/></svg><span>贴水看海</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button id="weatherAuto" aria-pressed="false"><span>自动流转</span><i></i></button>
+    <div id="grade" role="group" aria-label="实时画质">
+     <span>实时画质</span>
+     <button data-grade="0" aria-pressed="false">流畅</button>
+     <button data-grade="1" aria-pressed="false">自动</button>
+     <button data-grade="2" aria-pressed="true">4K</button>
+    </div>
+    <div id="deviceInfo" aria-live="polite"></div>
+    <button id="advanced">画质设置与着色器　›</button>
+  </div>
+ </header>
+ <div id="credit"><svg><use href="#winglogo"/></svg><div class="wordmark">WATA6</div><small>WATA6</small><div class="signature"><span>开发：<b>ZIJIU522</b></span></div><button class="glass" id="replay"><svg viewBox="0 0 24 24"><path d="M4 11a8.4 8.4 0 1 1 1.8 6.2M4 5v6h6"/></svg>重新播放</button></div>
+ <div id="toast" class="glass" role="status"></div>
+ <!--GUIDE-->
+ <footer class="bottom">
+  <button id="dial" class="dial rideOnly" aria-label="暂停或继续骑行" title="暂停或继续骑行 (K)">
+   <svg viewBox="0 0 136 98"><path d="M9.7 90 A63 63 0 1 1 126.3 90" pathLength="100" stroke="#fff6" stroke-width="3.5"/><path id="arc" d="M9.7 90 A63 63 0 1 1 126.3 90" pathLength="100" stroke-dasharray="50 100"/><path id="ticks"/></svg>
+   <span id="speed">19</span><small id="units">KM/H</small>
+  </button>
+  <div class="actions glass rideOnly">
+   <button id="wings" title="进入或退出滑翔 (空格)" aria-pressed="false"><svg><use href="#feather"/></svg><span id="flightAction">滑翔</span><kbd><svg viewBox="0 0 20 12"><path d="M2 5v4h16V5"/></svg></kbd></button>
+   <i class="airOnly"></i><button id="whale" class="airOnly" aria-pressed="false" title="观鲸 (J)"><svg viewBox="0 0 24 24"><path d="M2 4q7 0 10 6 3-6 10-6-.3 7-7.7 8.8L12 18l-2.3-5.2Q2.3 11 2 4ZM2 20q2.5-2.1 5 0t5 0t5 0t5 0"/></svg><span>观鲸</span><kbd>J</kbd></button>
+   <i></i><button id="ring" title="按响车铃 (B)"><svg><use href="#bell"/></svg><span>鸣铃</span><kbd>B</kbd></button>
+   <i></i><button id="gaze" title="近距离对视 (L)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1.6 12Q6 4.8 12 4.8T22.4 12Q18 19.2 12 19.2T1.6 12Z"/><circle cx="12" cy="12" r="3.35"/></svg><span>对视</span><kbd>L</kbd></button>
+   <i></i><button id="view" title="切换视角 (C) · 贴水看海 (6) · 桥下跟拍 (7)"><svg><use href="#orbit"/></svg><span>视角</span><kbd>C</kbd></button>
+  </div>
+  <div class="drive rideOnly">
+   <button class="glass" id="left" aria-label="左转" title="左转 (A / ←)"><svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></button>
+   <button class="glass" id="right" aria-label="右转" title="右转 (D / →)"><svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></button>
+   <button class="glass" id="slower" aria-label="刹车" title="刹车 (S / ↓)"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+   <button class="glass" id="faster" aria-label="加速" title="加速 (W / ↑)"><svg><use href="#boost"/></svg></button>
+  </div>
+  <div id="player">
+   <button id="play" aria-label="播放或暂停" title="播放或暂停 (空格)"><svg viewBox="0 0 24 24" fill="currentColor" style="fill:currentColor;stroke:none"><path class="pauses" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="plays" d="M6 3 21 12 6 21Z"/></svg></button>
+   <span id="time">00:00</span><input aria-label="电影进度" id="progress" type="range" min="0" max="48" step=".01" value="0"><span>00:48</span>
+   <button id="restart" aria-label="重新播放" title="重新播放"><svg viewBox="0 0 24 24"><path d="M4 11a8.4 8.4 0 1 1 1.8 6.2M4 5v6h6"/></svg></button>
+  </div>
+ </footer>
+</div>
+<!--ATLAS-->
+<dialog id="about" aria-labelledby="aboutName">
+ <form method="dialog"><button autofocus aria-label="关闭关于"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+ <svg class="aboutWing" aria-hidden="true"><use href="#winglogo"/></svg>
+ <h2 class="wordmark" id="aboutName">WATA6</h2>
+ <small>WATA6　/　__RELEASE__</small>
+ <div id="casting" role="group" aria-label="选择主角">
+   <button id="chooseRose" type="button">女奶蛙 <span>02</span></button>
+   <button id="chooseJet" type="button">男奶蛙 <span>01</span></button>
+ </div>
+ <div class="signature"><span>开发：<b>ZIJIU522</b></span></div>
+ <button id="aboutCloset" type="button">打开衣柜</button>
+ <div class="aboutLinks"><button id="aboutNotes" type="button" aria-haspopup="dialog">__RELEASE__ 更新日志</button><button id="aboutArt" type="button" aria-haspopup="dialog">启动画廊</button></div>
+ <p class="sourceCredit">地球影像 · NASA EOSDIS GIBS / Earth Observatory<br>Blue Marble · Black Marble 2016 · Suomi NPP / VIIRS</p>
+ <button class="soundRoute" id="audioRoute" type="button" hidden>开启兼容播放</button>
+</dialog>
+<dialog aria-label="画质设置" id="displayPanel"></dialog>
+<dialog id="closet" aria-label="衣柜">
+ <div class="closetInner">
+  <div class="mirror">
+   <div class="disc"></div><canvas id="fitting" aria-label="拖动旋转角色"></canvas>
+   <div class="mirrorTools">
+    <button id="turnFrog" aria-label="转身" title="转身"><svg><use href="#orbit"/></svg></button>
+    <span id="fittingNotice">拖动旋转</span>
+    <button id="poseFrog" title="比耶">比耶</button>
+   </div>
+  </div>
+  <section class="garments">
+   <header><div><small>WATA6　/　STYLE</small><h2>衣柜</h2></div><button id="closeCloset" aria-label="取消换装">×</button></header>
+   <div id="models"><button data-frog="0">男奶蛙</button><button data-frog="1">女奶蛙</button></div>
+   <div id="garmentTabs"></div><div id="garments"></div>
+   <footer><button id="resetLook">还原</button><button id="shuffleLook">随机搭配</button><button id="wearLook">穿上　→</button></footer>
+  </section>
+ </div>
+</dialog>
+<section class="lab" aria-label="定格摄影">
+ <div id="matte"></div><i id="focusPoint" hidden></i>
+ <div class="labHead"><button id="studioExit" class="glass" title="返回 (Z)"><svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg>返回</button>
+ <div class="labTools glass">
+  <button id="ratio" aria-label="切换画幅">原幅</button>
+  <button id="thirds" aria-pressed="false" title="三分网格" aria-label="三分网格"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M9 3v18m6-18v18M2 9h20M2 15h20"/></svg></button>
+  <button id="lensReset" title="重置镜头">复位</button>
+ </div></div>
+ <div class="bench glass">
+   <div class="review">
+   <label><span id="reelKind">回看</span><input id="reel" type="range" min="0" max="0" value="0" step="1"><output id="moment"></output></label>
+   <button id="peak" hidden title="跳至鲸跃最高点">鲸跃</button>
+   </div>
+   <div class="lenses">
+   <label>变焦<input id="lensZoom" type="range" min=".62" max="3.5" step=".01" value="1"><output id="zoomRead"></output></label>
+   <label>曝光<input id="lensEV" type="range" min="-2" max="2" step=".1" value="0"><output id="evRead"></output></label>
+   <label>虚化<input id="lensDOF" type="range" min="0" max="4.6" step=".1" value="1"><output id="dofRead"></output></label>
+   </div>
+   <button id="shutter" title="保存 4K 剧照 (P)" aria-label="保存 4K 剧照"><svg><use href="#camera"/></svg></button>
+   <small>轻点对焦　·　拖动环绕　·　保存 4K</small>
+ </div>
+</section>
+<template id="experienceArt"><img data-name="flight" src="__POST_aviator__"><img data-name="cities" src="__POST_riders__"><img data-name="tornado" src="__POST_storm__"><img data-name="practice" src="__POST_range__"></template>
+<!--LAUNCHER-->
+<!--OPENING_CUE-->
+<script>/*AUDIO_START*/</script>
+<!--SOUNDTRACK-->
+<script>/*APP*/</script>
+</body></html>
